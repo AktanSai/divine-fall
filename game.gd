@@ -10,6 +10,8 @@ const TOWER_SCENE = preload("res://tower.tscn")
 var enemies_spawned: int = 0
 # Cells that already have a tower
 var busy_cells: Array = []
+# Current wave
+var current_wave: int = 1
 # Spawns a new enemy at the start of the path.
 func _on_spawn_timer_timeout() -> void:
 	var new_enemy = ENEMY_SCENE.instantiate()
@@ -17,6 +19,7 @@ func _on_spawn_timer_timeout() -> void:
 	enemies_spawned += 1
 	if enemies_spawned >= enemies_per_wave:
 		$SpawnTimer.stop()
+		$WaveTimer.start()
 # Places a tower on the clicked cell
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
@@ -31,3 +34,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		new_tower.position = cell_position
 		add_child(new_tower)
 		busy_cells.append(cell_position)
+# Starts the next wave after the pause
+func _on_wave_timer_timeout() -> void:
+	current_wave += 1
+	enemies_spawned = 0
+	print("Wave: ", current_wave)
+	$SpawnTimer.start()
