@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://cn7ri73mpx1lq" path="res://sprites/tiles.png" id="1_80nbo"]
 [ext_resource type="Texture2D" uid="uid://d224u2m1av04s" path="res://sprites/heart.png" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://c3dq8yehwo18f" path="res://sprites/enemy.png" id="3_fc0e3"]
+[ext_resource type="Script" uid="uid://chnqoiodrcx08" path="res://enemy.gd" id="4_7jktm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
 texture = ExtResource("1_80nbo")
@@ -30,3 +32,12 @@ texture = ExtResource("2_e2o6t")
 
 [node name="EnemyPath" type="Path2D" parent="." unique_id=2011927043]
 curve = SubResource("Curve2D_e2o6t")
+
+[node name="Enemy" type="PathFollow2D" parent="EnemyPath" unique_id=1886617935]
+position = Vector2(48, 0)
+rotates = false
+loop = false
+script = ExtResource("4_7jktm")
+
+[node name="Sprite2D" type="Sprite2D" parent="EnemyPath/Enemy" unique_id=1139125871]
+texture = ExtResource("3_fc0e3")
