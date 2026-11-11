@@ -24,6 +24,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		var cell_position = mouse_position.snapped(Vector2(16,16))
 		if cell_position in busy_cells:
 			return
+		var cell = Vector2i(cell_position / 16)
+		if $Ground.get_cell_atlas_coords(cell) != Vector2i(0, 0):
+			return
 		var new_tower = TOWER_SCENE.instantiate()
 		new_tower.position = cell_position
 		add_child(new_tower)
