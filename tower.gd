@@ -4,6 +4,7 @@ extends Node2D
 @export var tower_damage: int = 10
 # Enemies currently inside the tower range
 var enemies: Array = []
+
 # Adds an enemy to the list when it enters the range
 func _on_range_area_entered(area: Area2D) -> void:
 	var touched = area.get_parent()

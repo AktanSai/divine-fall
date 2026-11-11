@@ -18,6 +18,7 @@ func deal_damage() -> void:
 	if progress_ratio >= 1.0:
 		heart.take_damage(DAMAGE)
 		queue_free()
+
 # Reduces health by the given damage and removes the enemy at zero
 func take_damage(damage: int) -> void:
 	current_health -= damage
