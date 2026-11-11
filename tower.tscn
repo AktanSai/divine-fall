@@ -17,5 +17,9 @@ texture = ExtResource("1_k1sas")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Range" unique_id=1129570196]
 shape = SubResource("CircleShape2D_s1fef")
 
+[node name="ShootTimer" type="Timer" parent="." unique_id=1905085353]
+autostart = true
+
 [connection signal="area_entered" from="Range" to="." method="_on_range_area_entered"]
 [connection signal="area_exited" from="Range" to="." method="_on_range_area_exited"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
