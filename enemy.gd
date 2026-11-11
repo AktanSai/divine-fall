@@ -4,6 +4,10 @@ extends PathFollow2D
 const MOVE_SPEED: int = 40
 # Damage dealt to the heart on arrival
 const DAMAGE: int = 10
+# Enemy start max health
+@export var max_health: int = 30
+# Enemy current health
+var current_health: int
 # Heart node, found once when the scene starts
 @onready var heart: Sprite2D = $"../../Heart"
 # Moves the enemy forward along the path
@@ -14,7 +18,15 @@ func deal_damage() -> void:
 	if progress_ratio >= 1.0:
 		heart.take_damage(DAMAGE)
 		queue_free()
+# Reduces health by the given damage and removes the enemy at zero
+func take_damage(damage: int) -> void:
+	current_health -= damage
+	if current_health <= 0:
+		queue_free()
 # Every frame moves the enemy along the path
 func _process(delta: float) -> void:
 	move_along_path(delta)
 	deal_damage()
+# Starts with full health when the enemy enters the game
+func _ready() -> void:
+	current_health = max_health
