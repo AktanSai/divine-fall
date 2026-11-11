@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://c2a31wu8i20km" path="res://game.gd" id="1_fc0e3"]
 [ext_resource type="Texture2D" uid="uid://d224u2m1av04s" path="res://sprites/heart.png" id="2_e2o6t"]
 [ext_resource type="Script" uid="uid://3b8jigxhpf20" path="res://heart.gd" id="3_7jktm"]
-[ext_resource type="PackedScene" uid="uid://db5q4iredri13" path="res://tower.tscn" id="5_7jktm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
 texture = ExtResource("1_80nbo")
@@ -39,8 +38,5 @@ curve = SubResource("Curve2D_e2o6t")
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1889654256]
 wait_time = 1.5
 autostart = true
-
-[node name="Tower" parent="." unique_id=1481345104 instance=ExtResource("5_7jktm")]
-position = Vector2(304, 144)
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
