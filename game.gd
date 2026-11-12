@@ -6,6 +6,8 @@ const ENEMY_SCENE = preload("res://enemy.tscn")
 const TOWER_SCENE = preload("res://tower.tscn")
 # Number of enemies in one wave
 @export var enemies_per_wave: int = 5
+# # Extra enemy health added each wave
+@export var health_per_wave: int = 10
 # How many enemies have been spawned in this wave
 var enemies_spawned: int = 0
 # Cells that already have a tower
@@ -15,6 +17,7 @@ var current_wave: int = 1
 # Spawns a new enemy at the start of the path.
 func _on_spawn_timer_timeout() -> void:
 	var new_enemy = ENEMY_SCENE.instantiate()
+	new_enemy.max_health += health_per_wave * (current_wave - 1)
 	$EnemyPath.add_child(new_enemy)
 	enemies_spawned += 1
 	if enemies_spawned >= enemies_per_wave:
