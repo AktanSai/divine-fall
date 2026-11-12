@@ -6,8 +6,10 @@ const ENEMY_SCENE = preload("res://enemy.tscn")
 const TOWER_SCENE = preload("res://tower.tscn")
 # Number of enemies in one wave
 @export var enemies_per_wave: int = 5
-# # Extra enemy health added each wave
+# Extra enemy health added each wave
 @export var health_per_wave: int = 10
+# Number of waves to win
+@export var max_waves: int = 10
 # How many enemies have been spawned in this wave
 var enemies_spawned: int = 0
 # Cells that already have a tower
@@ -22,7 +24,8 @@ func _on_spawn_timer_timeout() -> void:
 	enemies_spawned += 1
 	if enemies_spawned >= enemies_per_wave:
 		$SpawnTimer.stop()
-		$WaveTimer.start()
+		if current_wave < max_waves:
+			$WaveTimer.start()
 # Places a tower on the clicked cell
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
@@ -37,9 +40,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		new_tower.position = cell_position
 		add_child(new_tower)
 		busy_cells.append(cell_position)
+# Announce victory if no enemies, last wave and current wave is last
+func win() -> void:
+	if current_wave == max_waves and enemies_spawned >= enemies_per_wave and $EnemyPath.get_child_count() == 0:
+		print("Victory")
+		get_tree().paused = true
 # Starts the next wave after the pause
 func _on_wave_timer_timeout() -> void:
 	current_wave += 1
 	enemies_spawned = 0
 	print("Wave: ", current_wave)
 	$SpawnTimer.start()
+func _process(_delta: float) -> void:
+	win()
