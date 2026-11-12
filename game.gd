@@ -10,18 +10,12 @@ const TOWER_SCENE = preload("res://tower.tscn")
 @export var health_per_wave: int = 10
 # Number of waves to win
 @export var max_waves: int = 10
-# Player's current gold
-@export var gold: int = 50
-# Tower price
-@export var tower_price: int = 20
 # How many enemies have been spawned in this wave
 var enemies_spawned: int = 0
 # Cells that already have a tower
 var busy_cells: Array = []
 # Current wave
 var current_wave: int = 1
-# Gold label found once
-@onready var gold_label: Label = $GoldLabel
 # Wave label found once
 @onready var wave_label: Label = $WaveLabel
 # Announce victory if no enemies, last wave and current wave is last
@@ -29,16 +23,9 @@ func win() -> void:
 	if current_wave == max_waves and enemies_spawned >= enemies_per_wave and $EnemyPath.get_child_count() == 0:
 		print("Victory")
 		get_tree().paused = true
-# Shows the current gold on the screen
-func update_gold_label() -> void:
-	gold_label.text = "Gold: " + str(gold)
-# Shows the current gold on the screen
+# Shows the current wave on the screen
 func update_wave_label() -> void:
 	wave_label.text = "Wave: " + str(current_wave) + "/" + str(max_waves)
-# Adds gold and updates the label
-func add_gold(amount: int) -> void:
-	gold += amount
-	update_gold_label()
 # Spawns a new enemy at the start of the path.
 func _on_spawn_timer_timeout() -> void:
 	var new_enemy = ENEMY_SCENE.instantiate()
@@ -65,17 +52,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		var cell = Vector2i(cell_position / 16)
 		if $Ground.get_cell_atlas_coords(cell) != Vector2i(0, 0):
 			return
-		if gold < tower_price:
-			return
 		var new_tower = TOWER_SCENE.instantiate()
 		new_tower.position = cell_position
-		add_gold(-tower_price)
 		add_child(new_tower)
 		busy_cells.append(cell_position)
 # Checks every frame if the game is won.
 func _process(_delta: float) -> void:
 	win()
-# Shows the starting gold when the game starts
+# Shows the starting wave when the game starts
 func _ready() -> void:
-	update_gold_label()
 	update_wave_label()

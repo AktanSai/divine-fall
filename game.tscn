@@ -50,12 +50,6 @@ offset_right = 78.0
 offset_bottom = 343.0
 text = "Health: 100"
 
-[node name="GoldLabel" type="Label" parent="." unique_id=645525522]
-offset_left = 160.0
-offset_top = 320.0
-offset_right = 223.0
-offset_bottom = 343.0
-
 [node name="WaveLabel" type="Label" parent="." unique_id=310987817]
 offset_left = 288.0
 offset_top = 320.0

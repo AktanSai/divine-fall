@@ -6,8 +6,6 @@ const MOVE_SPEED: int = 40
 const DAMAGE: int = 10
 # Enemy start max health
 @export var max_health: int = 30
-# Enemy gold reward
-@export var gold_reward: int = 5
 # Enemy current health
 var current_health: int
 # Heart node, found once when the scene starts
@@ -26,7 +24,6 @@ func deal_damage() -> void:
 func take_damage(damage: int) -> void:
 	current_health -= damage
 	if current_health <= 0:
-		game.add_gold(gold_reward)
 		queue_free()
 # Every frame moves the enemy along the path
 func _process(delta: float) -> void:
