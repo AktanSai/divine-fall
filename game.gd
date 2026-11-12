@@ -22,6 +22,8 @@ var busy_cells: Array = []
 var current_wave: int = 1
 # Gold label found once
 @onready var gold_label: Label = $GoldLabel
+# Wave label found once
+@onready var wave_label: Label = $WaveLabel
 # Announce victory if no enemies, last wave and current wave is last
 func win() -> void:
 	if current_wave == max_waves and enemies_spawned >= enemies_per_wave and $EnemyPath.get_child_count() == 0:
@@ -30,7 +32,10 @@ func win() -> void:
 # Shows the current gold on the screen
 func update_gold_label() -> void:
 	gold_label.text = "Gold: " + str(gold)
-# Adds gold and update the label
+# Shows the current gold on the screen
+func update_wave_label() -> void:
+	wave_label.text = "Wave: " + str(current_wave) + "/" + str(max_waves)
+# Adds gold and updates the label
 func add_gold(amount: int) -> void:
 	gold += amount
 	update_gold_label()
@@ -48,7 +53,7 @@ func _on_spawn_timer_timeout() -> void:
 func _on_wave_timer_timeout() -> void:
 	current_wave += 1
 	enemies_spawned = 0
-	print("Wave: ", current_wave)
+	update_wave_label()
 	$SpawnTimer.start()
 # Places a tower on the clicked cell
 func _unhandled_input(event: InputEvent) -> void:
@@ -73,3 +78,4 @@ func _process(_delta: float) -> void:
 # Shows the starting gold when the game starts
 func _ready() -> void:
 	update_gold_label()
+	update_wave_label()

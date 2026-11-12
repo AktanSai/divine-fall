@@ -10,14 +10,12 @@ func _on_range_area_entered(area: Area2D) -> void:
 	var touched = area.get_parent()
 	if touched.is_in_group("enemies"):
 		enemies.append(touched)
-		print(enemies.size())
 
 # Removes an enemy from the list when it leaves the range
 func _on_range_area_exited(area: Area2D) -> void:
 	var touched = area.get_parent()
 	if touched.is_in_group("enemies"):
 		enemies.erase(touched)
-		print(enemies.size())
 
 # Shoots the first enemy in range every timer tick
 func _on_shoot_timer_timeout() -> void:
