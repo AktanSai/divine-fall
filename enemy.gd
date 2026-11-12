@@ -6,7 +6,7 @@ const MOVE_SPEED: int = 40
 const DAMAGE: int = 10
 # Enemy start max health
 @export var max_health: int = 30
-# Enemy gold reward per unit
+# Enemy gold reward
 @export var gold_reward: int = 5
 # Enemy current health
 var current_health: int
