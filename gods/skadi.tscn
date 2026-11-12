@@ -1,8 +1,20 @@
 [gd_scene format=3 uid="uid://c3c8ny02rxj1g"]
 
 [ext_resource type="PackedScene" uid="uid://db5q4iredri13" path="res://tower.tscn" id="1_dt4n4"]
+[ext_resource type="Script" uid="uid://chfeiaj0v0kpr" path="res://gods/skadi.gd" id="2_bnwnf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bnwnf"]
+radius = 32.0
 
 [node name="Skadi" unique_id=1481345104 instance=ExtResource("1_dt4n4")]
+script = ExtResource("2_bnwnf")
+slow_multipier = 0.5
 
 [node name="Sprite2D" parent="." index="0" unique_id=224664941]
 modulate = Color(0.17005813, 0.99999994, 0.96869844, 1)
+
+[node name="CollisionShape2D" parent="Range" parent_id_path=PackedInt32Array(1643858559) index="0" unique_id=1129570196]
+shape = SubResource("CircleShape2D_bnwnf")
+
+[node name="ShootTimer" parent="." index="2" unique_id=1905085353]
+wait_time = 0.5

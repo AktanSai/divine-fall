@@ -20,7 +20,7 @@ var speed_multiplier: float = 1.0
 func move_along_path(delta: float) -> void:
 	progress += MOVE_SPEED * speed_multiplier * delta
 
-# Slow the enemy down for a short time
+# Slows the enemy down for a short time
 func slow(multiplier: float) -> void:
 	speed_multiplier = multiplier
 	$SlowTimer.start()
@@ -46,5 +46,6 @@ func _process(delta: float) -> void:
 func _ready() -> void:
 	current_health = max_health
 
+# Return normal speed
 func _on_slow_timer_timeout() -> void:
-	speed_miltiplier = 1.0
+	speed_multiplier = 1.0
