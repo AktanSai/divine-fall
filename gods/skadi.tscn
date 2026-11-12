@@ -8,7 +8,7 @@ radius = 32.0
 
 [node name="Skadi" unique_id=1481345104 instance=ExtResource("1_dt4n4")]
 script = ExtResource("2_bnwnf")
-slow_multipier = 0.5
+slow_multiplier = 0.5
 
 [node name="Sprite2D" parent="." index="0" unique_id=224664941]
 modulate = Color(0.17005813, 0.99999994, 0.96869844, 1)

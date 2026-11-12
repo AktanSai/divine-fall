@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://tufoqeqp88n4"]
 
 [ext_resource type="PackedScene" uid="uid://db5q4iredri13" path="res://tower.tscn" id="1_hxde1"]
+[ext_resource type="Script" uid="uid://cfk4i2kg5063o" path="res://gods/thor.gd" id="2_6eey7"]
 
 [node name="Thor" unique_id=1481345104 instance=ExtResource("1_hxde1")]
+script = ExtResource("2_6eey7")
+damage_drop = 3
+tower_damage = 9
 
 [node name="Sprite2D" parent="." index="0" unique_id=224664941]
 modulate = Color(1, 0.78431374, 0.06666667, 1)
