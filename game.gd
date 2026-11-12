@@ -17,12 +17,16 @@ const TOWERS_PER_ROUND: int = 5
 var enemies_spawned: int = 0
 # Cells that already have a tower
 var busy_cells: Array = []
+# Towers placed this round
+var towers_current_round: Array = []
 # Current wave
 var current_wave: int = 1
 # True while the player is placing towers
 var is_build_time: bool = true
+# True while the player is choosing a tower
+var is_choose_time: bool = false
 # How many tower were placed this round
-var tower_placed: int = 0
+var towers_placed: int = 0
 
 # Wave label found once
 @onready var wave_label: Label = $WaveLabel
@@ -36,8 +40,13 @@ func win() -> void:
 # Shows the current wave on the screen
 func update_wave_label() -> void:
 	wave_label.text = "Wave: " + str(current_wave) + "/" + str(max_waves)
+	
+# Finds which tower of this round player clicked
+func choose_tower(cell_position: Vector2) -> void:
+	for tower in towers_current_round:
+		if tower.position == cell_position:
+			print("Chosen: ", tower.position)
 # Spawns a new enemy at the start of the path
-
 func _on_spawn_timer_timeout() -> void:
 	var new_enemy = ENEMY_SCENE.instantiate()
 	new_enemy.max_health += health_per_wave * (current_wave - 1)
@@ -58,10 +67,13 @@ func _on_wave_timer_timeout() -> void:
 # Places a tower on the clicked cell
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		if not is_build_time:
-			return
 		var mouse_position = get_global_mouse_position()
 		var cell_position = mouse_position.snapped(Vector2(16,16))
+		if is_choose_time:
+			choose_tower(cell_position)
+			return
+		if not is_build_time:
+			return
 		if cell_position in busy_cells:
 			return
 		var cell = Vector2i(cell_position / 16)
@@ -69,12 +81,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		var new_tower = TOWER_SCENE.instantiate()
 		new_tower.position = cell_position
-		tower_placed += 1
-		if tower_placed == TOWERS_PER_ROUND:
+		towers_placed += 1
+		if towers_placed == TOWERS_PER_ROUND:
 			is_build_time = false
+			is_choose_time = true
 			print("Choose a tower")
 		add_child(new_tower)
 		busy_cells.append(cell_position)
+		towers_current_round.append(new_tower)
 
 # Checks every frame if the game is won.
 func _process(_delta: float) -> void:
