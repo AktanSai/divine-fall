@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://tufoqeqp88n4"]
+
+[ext_resource type="PackedScene" uid="uid://db5q4iredri13" path="res://tower.tscn" id="1_hxde1"]
+
+[node name="Thor" unique_id=1481345104 instance=ExtResource("1_hxde1")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=224664941]
+modulate = Color(0.9999996, 0.99472874, 0.32221723, 1)
