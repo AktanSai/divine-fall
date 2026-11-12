@@ -37,7 +37,6 @@ curve = SubResource("Curve2D_e2o6t")
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1889654256]
 wait_time = 1.5
-autostart = true
 
 [node name="WaveTimer" type="Timer" parent="." unique_id=1074455157]
 wait_time = 5.0

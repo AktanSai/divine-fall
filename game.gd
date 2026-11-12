@@ -4,29 +4,40 @@ extends Node2D
 const ENEMY_SCENE = preload("res://enemy.tscn")
 # Tower template
 const TOWER_SCENE = preload("res://tower.tscn")
+# How many towers the player places each round
+const TOWERS_PER_ROUND: int = 5
 # Number of enemies in one wave
 @export var enemies_per_wave: int = 5
 # Extra enemy health added each wave
 @export var health_per_wave: int = 10
 # Number of waves to win
 @export var max_waves: int = 10
+
 # How many enemies have been spawned in this wave
 var enemies_spawned: int = 0
 # Cells that already have a tower
 var busy_cells: Array = []
 # Current wave
 var current_wave: int = 1
+# True while the player is placing towers
+var is_build_time: bool = true
+# How many tower were placed this round
+var tower_placed: int = 0
+
 # Wave label found once
 @onready var wave_label: Label = $WaveLabel
+
 # Announce victory if no enemies, last wave and current wave is last
 func win() -> void:
 	if current_wave == max_waves and enemies_spawned >= enemies_per_wave and $EnemyPath.get_child_count() == 0:
 		print("Victory")
 		get_tree().paused = true
+
 # Shows the current wave on the screen
 func update_wave_label() -> void:
 	wave_label.text = "Wave: " + str(current_wave) + "/" + str(max_waves)
-# Spawns a new enemy at the start of the path.
+# Spawns a new enemy at the start of the path
+
 func _on_spawn_timer_timeout() -> void:
 	var new_enemy = ENEMY_SCENE.instantiate()
 	new_enemy.max_health += health_per_wave * (current_wave - 1)
@@ -36,15 +47,19 @@ func _on_spawn_timer_timeout() -> void:
 		$SpawnTimer.stop()
 		if current_wave < max_waves:
 			$WaveTimer.start()
+
 # Starts the next wave after the pause
 func _on_wave_timer_timeout() -> void:
 	current_wave += 1
 	enemies_spawned = 0
 	update_wave_label()
 	$SpawnTimer.start()
+
 # Places a tower on the clicked cell
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		if not is_build_time:
+			return
 		var mouse_position = get_global_mouse_position()
 		var cell_position = mouse_position.snapped(Vector2(16,16))
 		if cell_position in busy_cells:
@@ -54,11 +69,17 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		var new_tower = TOWER_SCENE.instantiate()
 		new_tower.position = cell_position
+		tower_placed += 1
+		if tower_placed == TOWERS_PER_ROUND:
+			is_build_time = false
+			print("Choose a tower")
 		add_child(new_tower)
 		busy_cells.append(cell_position)
+
 # Checks every frame if the game is won.
 func _process(_delta: float) -> void:
 	win()
+
 # Shows the starting wave when the game starts
 func _ready() -> void:
 	update_wave_label()

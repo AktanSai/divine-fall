@@ -2,6 +2,7 @@ extends Node2D
 
 # Damage dealt by one shot
 @export var tower_damage: int = 10
+
 # Enemies currently inside the tower range
 var enemies: Array = []
 
