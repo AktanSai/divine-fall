@@ -38,10 +38,6 @@ curve = SubResource("Curve2D_e2o6t")
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1889654256]
 wait_time = 1.5
 
-[node name="WaveTimer" type="Timer" parent="." unique_id=1074455157]
-wait_time = 5.0
-one_shot = true
-
 [node name="HealthLabel" type="Label" parent="." unique_id=831956366]
 offset_left = 16.0
 offset_top = 320.0
@@ -56,4 +52,3 @@ offset_right = 348.0
 offset_bottom = 343.0
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
-[connection signal="timeout" from="WaveTimer" to="." method="_on_wave_timer_timeout"]

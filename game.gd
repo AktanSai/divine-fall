@@ -31,11 +31,14 @@ var towers_placed: int = 0
 # Wave label found once
 @onready var wave_label: Label = $WaveLabel
 
-# Announce victory if no enemies, last wave and current wave is last
-func win() -> void:
-	if current_wave == max_waves and enemies_spawned >= enemies_per_wave and $EnemyPath.get_child_count() == 0:
-		print("Victory")
-		get_tree().paused = true
+# Checks if the wave is over: wins on the last wave, otherwise starts building
+func check_wave_end() -> void:
+	if enemies_spawned >= enemies_per_wave and $EnemyPath.get_child_count() == 0:
+		if current_wave == max_waves:
+			print("Victory")
+			get_tree().paused = true
+		else:
+			start_build_phase()
 
 # Shows the current wave on the screen
 func update_wave_label() -> void:
@@ -59,6 +62,14 @@ func keep_tower(chosen: Node2D) -> void:
 	is_choose_time = false
 	$SpawnTimer.start()
 
+# Moves to the next round and lets the player build
+func start_build_phase() -> void:
+	current_wave += 1
+	enemies_spawned = 0
+	update_wave_label()
+	is_build_time = true
+	print("Build time")
+
 # Spawns a new enemy at the start of the path
 func _on_spawn_timer_timeout() -> void:
 	var new_enemy = ENEMY_SCENE.instantiate()
@@ -67,15 +78,6 @@ func _on_spawn_timer_timeout() -> void:
 	enemies_spawned += 1
 	if enemies_spawned >= enemies_per_wave:
 		$SpawnTimer.stop()
-		if current_wave < max_waves:
-			$WaveTimer.start()
-
-# Starts the next wave after the pause
-func _on_wave_timer_timeout() -> void:
-	current_wave += 1
-	enemies_spawned = 0
-	update_wave_label()
-	$SpawnTimer.start()
 
 # Places a tower on the clicked cell
 func _unhandled_input(event: InputEvent) -> void:
@@ -103,9 +105,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		busy_cells.append(cell_position)
 		towers_current_round.append(new_tower)
 
-# Checks every frame if the game is won.
+# Checks every frame if the wave is over
 func _process(_delta: float) -> void:
-	win()
+	check_wave_end()
 
 # Shows the starting wave when the game starts
 func _ready() -> void:
