@@ -10,13 +10,20 @@ const DAMAGE: int = 10
 
 # Enemy current health
 var current_health: int
+# 1.0 is normal speed, smaller values slow the enemy down
+var speed_multiplier: float = 1.0
 
 # Heart node, found once when the scene starts
 @onready var heart: Sprite2D = $"../../Heart"
 
 # Moves the enemy forward along the path
 func move_along_path(delta: float) -> void:
-	progress += MOVE_SPEED * delta
+	progress += MOVE_SPEED * speed_multiplier * delta
+
+# Slow the enemy down for a short time
+func slow(multiplier: float) -> void:
+	speed_multiplier = multiplier
+	$SlowTimer.start()
 
 # Damages the heart and removes the enemy when it reaches the end of the path
 func deal_damage() -> void:
@@ -29,7 +36,7 @@ func take_damage(damage: int) -> void:
 	current_health -= damage
 	if current_health <= 0:
 		queue_free()
-	print(current_health)
+
 # Every frame moves the enemy along the path
 func _process(delta: float) -> void:
 	move_along_path(delta)
@@ -38,3 +45,6 @@ func _process(delta: float) -> void:
 # Starts with full health when the enemy enters the game
 func _ready() -> void:
 	current_health = max_health
+
+func _on_slow_timer_timeout() -> void:
+	speed_miltiplier = 1.0

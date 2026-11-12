@@ -3,7 +3,7 @@ extends Node2D
 # Enemy template
 const ENEMY_SCENE = preload("res://enemy.tscn")
 # Templates of all gods that can appear as towers
-const GOD_SCENE: Array = [preload("res://gods/loki.tscn"), preload("res://gods/skadi.tscn"), preload("res://gods/thor.tscn")]
+const GOD_SCENES: Array = [preload("res://gods/loki.tscn"), preload("res://gods/skadi.tscn"), preload("res://gods/thor.tscn")]
 # How many towers the player places each round
 const TOWERS_PER_ROUND: int = 5
 # Number of enemies in one wave
@@ -94,7 +94,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var cell = Vector2i(cell_position / 16)
 		if $Ground.get_cell_atlas_coords(cell) != Vector2i(0, 0):
 			return
-		var new_tower = GOD_SCENE.pick_random().instantiate()
+		var new_tower = GOD_SCENES.pick_random().instantiate()
 		new_tower.position = cell_position
 		towers_placed += 1
 		if towers_placed == TOWERS_PER_ROUND:

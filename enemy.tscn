@@ -10,6 +10,7 @@ radius = 6.0
 rotates = false
 loop = false
 script = ExtResource("1_4gyqm")
+max_health = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1349731803]
 texture = ExtResource("2_qi2p4")
@@ -18,3 +19,8 @@ texture = ExtResource("2_qi2p4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=2101607796]
 shape = SubResource("CircleShape2D_s1fef")
+
+[node name="SlowTimer" type="Timer" parent="." unique_id=1043090852]
+one_shot = true
+
+[connection signal="timeout" from="SlowTimer" to="." method="_on_slow_timer_timeout"]

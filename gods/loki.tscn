@@ -8,7 +8,7 @@ radius = 32.0
 
 [node name="Loki" unique_id=1481345104 instance=ExtResource("1_2btrf")]
 script = ExtResource("2_s0rt5")
-tower_damage = 8
+tower_damage = 5
 
 [node name="Sprite2D" parent="." index="0" unique_id=224664941]
 modulate = Color(0.89806676, 0.31256223, 0.0040295064, 1)
