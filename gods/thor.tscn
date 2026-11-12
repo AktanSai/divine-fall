@@ -5,4 +5,4 @@
 [node name="Thor" unique_id=1481345104 instance=ExtResource("1_hxde1")]
 
 [node name="Sprite2D" parent="." index="0" unique_id=224664941]
-modulate = Color(0.9999996, 0.99472874, 0.32221723, 1)
+modulate = Color(1, 0.78431374, 0.06666667, 1)

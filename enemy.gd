@@ -29,7 +29,7 @@ func take_damage(damage: int) -> void:
 	current_health -= damage
 	if current_health <= 0:
 		queue_free()
-
+	print(current_health)
 # Every frame moves the enemy along the path
 func _process(delta: float) -> void:
 	move_along_path(delta)
