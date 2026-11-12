@@ -10,12 +10,16 @@ const TOWER_SCENE = preload("res://tower.tscn")
 @export var health_per_wave: int = 10
 # Number of waves to win
 @export var max_waves: int = 10
+# Amount of gold
+@export var gold: int = 50
 # How many enemies have been spawned in this wave
 var enemies_spawned: int = 0
 # Cells that already have a tower
 var busy_cells: Array = []
 # Current wave
 var current_wave: int = 1
+# Gold label found once
+@onready var gold_label: Label = $GoldLabel
 # Spawns a new enemy at the start of the path.
 func _on_spawn_timer_timeout() -> void:
 	var new_enemy = ENEMY_SCENE.instantiate()
@@ -26,6 +30,12 @@ func _on_spawn_timer_timeout() -> void:
 		$SpawnTimer.stop()
 		if current_wave < max_waves:
 			$WaveTimer.start()
+# Starts the next wave after the pause
+func _on_wave_timer_timeout() -> void:
+	current_wave += 1
+	enemies_spawned = 0
+	print("Wave: ", current_wave)
+	$SpawnTimer.start()
 # Places a tower on the clicked cell
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
@@ -45,11 +55,10 @@ func win() -> void:
 	if current_wave == max_waves and enemies_spawned >= enemies_per_wave and $EnemyPath.get_child_count() == 0:
 		print("Victory")
 		get_tree().paused = true
-# Starts the next wave after the pause
-func _on_wave_timer_timeout() -> void:
-	current_wave += 1
-	enemies_spawned = 0
-	print("Wave: ", current_wave)
-	$SpawnTimer.start()
+func update_gold_label () -> void:
+	gold_label.text = "Gold: " + str(gold)
+# Checks every frame if the game is won.
 func _process(_delta: float) -> void:
 	win()
+func _ready() -> void:
+	update_gold_label()
