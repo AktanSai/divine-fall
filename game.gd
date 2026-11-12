@@ -45,7 +45,20 @@ func update_wave_label() -> void:
 func choose_tower(cell_position: Vector2) -> void:
 	for tower in towers_current_round:
 		if tower.position == cell_position:
-			print("Chosen: ", tower.position)
+			keep_tower(tower)
+			return
+
+# Keeps the chosen tower, removes the others and starts the wave
+func keep_tower(chosen: Node2D) -> void:
+	for tower in towers_current_round:
+		if tower != chosen:
+			busy_cells.erase(tower.position)
+			tower.queue_free()
+	towers_current_round.clear()
+	towers_placed = 0
+	is_choose_time = false
+	$SpawnTimer.start()
+
 # Spawns a new enemy at the start of the path
 func _on_spawn_timer_timeout() -> void:
 	var new_enemy = ENEMY_SCENE.instantiate()
