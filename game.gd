@@ -10,7 +10,7 @@ const TOWER_SCENE = preload("res://tower.tscn")
 @export var health_per_wave: int = 10
 # Number of waves to win
 @export var max_waves: int = 10
-# Amount of gold
+# Player's current gold
 @export var gold: int = 50
 # How many enemies have been spawned in this wave
 var enemies_spawned: int = 0
@@ -55,10 +55,16 @@ func win() -> void:
 	if current_wave == max_waves and enemies_spawned >= enemies_per_wave and $EnemyPath.get_child_count() == 0:
 		print("Victory")
 		get_tree().paused = true
-func update_gold_label () -> void:
+# Shows the current gold on the screen
+func update_gold_label() -> void:
 	gold_label.text = "Gold: " + str(gold)
+# Adds gold and update the label
+func add_gold(amount: int) -> void:
+	gold += amount
+	update_gold_label()
 # Checks every frame if the game is won.
 func _process(_delta: float) -> void:
 	win()
+# Shows the starting gold when the game starts
 func _ready() -> void:
 	update_gold_label()
