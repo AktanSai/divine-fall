@@ -134,3 +134,8 @@ func _process(_delta: float) -> void:
 func _ready() -> void:
 	update_wave_label()
 	show_build_hint()
+
+
+func _on_restart_button_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
