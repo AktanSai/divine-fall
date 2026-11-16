@@ -1,7 +1,43 @@
 [gd_scene format=3 uid="uid://dts2xy1mhlhag"]
 
 [ext_resource type="Script" uid="uid://chnqoiodrcx08" path="res://enemy.gd" id="1_4gyqm"]
-[ext_resource type="Texture2D" uid="uid://c3dq8yehwo18f" path="res://sprites/enemy.png" id="2_qi2p4"]
+[ext_resource type="Texture2D" uid="uid://c2os2nam28nc6" path="res://sprites/enemy-walk.png" id="2_4gyqm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qi2p4"]
+atlas = ExtResource("2_4gyqm")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iifgy"]
+atlas = ExtResource("2_4gyqm")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epg4t"]
+atlas = ExtResource("2_4gyqm")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3yqyl"]
+atlas = ExtResource("2_4gyqm")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s1fef"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qi2p4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iifgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epg4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3yqyl")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s1fef"]
 radius = 6.0
@@ -11,8 +47,10 @@ rotates = false
 loop = false
 script = ExtResource("1_4gyqm")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1349731803]
-texture = ExtResource("2_qi2p4")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1862547673]
+sprite_frames = SubResource("SpriteFrames_s1fef")
+animation = &"walk"
+autoplay = "walk"
 
 [node name="HitBox" type="Area2D" parent="." unique_id=2052124341]
 
