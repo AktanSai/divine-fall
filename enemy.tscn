@@ -47,7 +47,7 @@ rotates = false
 loop = false
 script = ExtResource("1_4gyqm")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1862547673]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1862547673]
 sprite_frames = SubResource("SpriteFrames_s1fef")
 animation = &"walk"
 autoplay = "walk"
