@@ -103,7 +103,8 @@ func _on_spawn_timer_timeout() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		var mouse_position = get_global_mouse_position()
-		var cell_position = mouse_position.snapped(Vector2(16,16))
+		var cell = $Ground.local_to_map($Ground.to_local(mouse_position))
+		var cell_position = $Ground.to_global($Ground.map_to_local(cell))
 		if is_choose_time:
 			choose_tower(cell_position)
 			return
@@ -111,7 +112,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if cell_position in busy_cells:
 			return
-		var cell = Vector2i(cell_position / 16)
 		var tile = $Ground.get_cell_tile_data(cell)
 		if tile == null or not tile.get_custom_data("buildable"):
 			return
