@@ -8,11 +8,12 @@ var current_health: int = MAX_HEALTH
 
 # Health label found once
 @onready var health_label: Label = $"../HealthLabel"
+# Game node found once
+@onready var game: Node2D = $".."
 
-# Stop the game when the heart is destroyed
+# Stops the game when the heart is destroyed
 func game_over() -> void:
-	print("Game Over")
-	get_tree().paused = true
+	game.end_game("Game Over!")
 
 # Reduces health by the given damage
 func take_damage(damage: int) -> void:

@@ -21,6 +21,7 @@ point_count = 7
 
 [node name="Game" type="Node2D" unique_id=1721000757]
 script = ExtResource("1_fc0e3")
+max_waves = 1
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1064968651]
 position = Vector2(-8, -8)
@@ -56,5 +57,28 @@ offset_left = 400.0
 offset_top = 320.0
 offset_right = 440.0
 offset_bottom = 343.0
+
+[node name="EndScreen" type="VBoxContainer" parent="." unique_id=1089752665]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 280.0
+offset_top = 140.0
+offset_right = 345.0
+offset_bottom = 198.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="EndLabel" type="Label" parent="EndScreen" unique_id=1521388467]
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="EndScreen" unique_id=8808567]
+layout_mode = 2
+text = "Restart"
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

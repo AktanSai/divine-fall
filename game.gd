@@ -32,24 +32,37 @@ var towers_placed: int = 0
 @onready var wave_label: Label = $WaveLabel
 # Hint label found once
 @onready var hint_label: Label = $HintLabel
+# End screen found once
+@onready var end_screen: VBoxContainer = $EndScreen
+# End label found once
+@onready var end_label: Label = $EndScreen/EndLabel
 
+# Shows the end screen with a message and stops the game
+func end_game(message: String) -> void:
+	end_label.text = message
+	end_screen.visible = true
+	get_tree().paused = true
+	
 # Shows a hint to the player at the bottom of the screen
 func show_hint(hint: String) -> void:
 	hint_label.text = hint
+
+# Shows how many towers are placed this round
+func show_build_hint() -> void:
+	show_hint("Place tower " + str(towers_placed) + "/" + str(TOWERS_PER_ROUND))
 
 # Checks if the wave is over: wins on the last wave, otherwise starts building
 func check_wave_end() -> void:
 	if enemies_spawned >= enemies_per_wave and $EnemyPath.get_child_count() == 0:
 		if current_wave == max_waves:
-			show_hint("Victory")
-			get_tree().paused = true
+			end_game("Victory!")
 		else:
 			start_build_phase()
 
 # Shows the current wave on the screen
 func update_wave_label() -> void:
 	wave_label.text = "Wave: " + str(current_wave) + "/" + str(max_waves)
-	
+
 # Finds which tower of this round player clicked
 func choose_tower(cell_position: Vector2) -> void:
 	for tower in towers_current_round:
@@ -74,7 +87,7 @@ func start_build_phase() -> void:
 	current_wave += 1
 	enemies_spawned = 0
 	update_wave_label()
-	show_hint("Place tower " + str(towers_placed) + "/" + str(TOWERS_PER_ROUND))
+	show_build_hint()
 	is_build_time = true
 
 # Spawns a new enemy at the start of the path
@@ -104,7 +117,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var new_tower = GOD_SCENES.pick_random().instantiate()
 		new_tower.position = cell_position
 		towers_placed += 1
-		show_hint("Place tower " + str(towers_placed) + "/" + str(TOWERS_PER_ROUND))
+		show_build_hint()
 		if towers_placed == TOWERS_PER_ROUND:
 			is_build_time = false
 			is_choose_time = true
@@ -120,5 +133,4 @@ func _process(_delta: float) -> void:
 # Shows the starting wave when the game starts
 func _ready() -> void:
 	update_wave_label()
-	show_hint("Place tower " + str(towers_placed) + "/" + str(TOWERS_PER_ROUND))
-	
+	show_build_hint()
