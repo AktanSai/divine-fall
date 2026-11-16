@@ -112,7 +112,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if cell_position in busy_cells:
 			return
 		var cell = Vector2i(cell_position / 16)
-		if $Ground.get_cell_atlas_coords(cell) != Vector2i(0, 0):
+		var tile = $Ground.get_cell_tile_data(cell)
+		if tile == null or not tile.get_custom_data("buildable"):
 			return
 		var new_tower = GOD_SCENES.pick_random().instantiate()
 		new_tower.position = cell_position
@@ -135,7 +136,7 @@ func _ready() -> void:
 	update_wave_label()
 	show_build_hint()
 
-# Restarts the game from the first wave
+
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
