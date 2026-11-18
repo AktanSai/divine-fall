@@ -12,10 +12,16 @@ const DAMAGE: int = 10
 var current_health: int
 # 1.0 is normal speed, smaller values slow the enemy down
 var speed_multiplier: float = 1.0
+# Is enemy dead?
+var is_dead: bool = false
 
 # Heart node, found once when the scene starts
 @onready var heart: Sprite2D = $"../../Heart"
 
+# Marks the enemy as dead and plays the death animation
+func die() -> void:
+	is_dead = true
+	$AnimatedSprite2D.play("death")
 
 # Moves the enemy along the path and turns it to face the movement
 func move_along_path(delta: float) -> void:
@@ -37,14 +43,16 @@ func deal_damage() -> void:
 		heart.take_damage(DAMAGE)
 		queue_free()
 
-# Reduces health by the given damage and removes the enemy at zero
+# Reduces health by the given damage and kills the enemy at zero
 func take_damage(damage: int) -> void:
 	current_health -= damage
 	if current_health <= 0:
-		queue_free()
+		die()
 
 # Every frame moves the enemy along the path
 func _process(delta: float) -> void:
+	if is_dead:
+		return
 	move_along_path(delta)
 	deal_damage()
 
@@ -55,3 +63,7 @@ func _ready() -> void:
 # Return normal speed
 func _on_slow_timer_timeout() -> void:
 	speed_multiplier = 1.0
+
+# Removes the enemy after the death animation
+func _on_animated_sprite_2d_animation_finished() -> void:
+	queue_free()
