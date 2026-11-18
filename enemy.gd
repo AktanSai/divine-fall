@@ -18,7 +18,7 @@ var is_dead: bool = false
 # Heart node, found once when the scene starts
 @onready var heart: Sprite2D = $"../../Heart"
 
-# Marks the enemy as dead and plays the death animation
+# Marks the enemy as dead, plays the death animation and turns off its hitbox
 func die() -> void:
 	is_dead = true
 	$AnimatedSprite2D.play("death")
