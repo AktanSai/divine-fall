@@ -3,23 +3,25 @@ extends Sprite2D
 # Maximum health of heart
 const MAX_HEALTH: int = 100
 
+# Health values at which the tree changes to the next stage
+@export var stages_thresholds: Array[int] = [75, 50, 25, 0]
+
 # Current health of heart
 var current_health: int = MAX_HEALTH
-# health values at which the tree changes to the next stage
-var stages_tresholds: Array[int] = [75, 50, 25, 0]
 
 # Health label found once
 @onready var health_label: Label = $"../HealthLabel"
 # Game node found once
 @onready var game: Node2D = $".."
 
-# Update tree sprite by stage of health
+# Updates the tree frame to match current health
 func update_stage() -> void:
 	var stage: int = 0
-	for treshold in stages_tresholds:
+	for treshold in stages_thresholds:
 		if treshold >= current_health:
 			stage += 1
-	frame = stage 
+	frame = stage
+
 # Stops the game when the heart is destroyed
 func game_over() -> void:
 	game.end_game("Game Over!")
