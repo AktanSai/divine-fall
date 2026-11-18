@@ -22,6 +22,7 @@ var is_dead: bool = false
 func die() -> void:
 	is_dead = true
 	$AnimatedSprite2D.play("death")
+	$HitBox/CollisionShape2D.set_deferred("disabled", true)
 
 # Moves the enemy along the path and turns it to face the movement
 func move_along_path(delta: float) -> void:
@@ -45,6 +46,8 @@ func deal_damage() -> void:
 
 # Reduces health by the given damage and kills the enemy at zero
 func take_damage(damage: int) -> void:
+	if is_dead:
+		return
 	current_health -= damage
 	if current_health <= 0:
 		die()
