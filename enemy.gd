@@ -16,9 +16,15 @@ var speed_multiplier: float = 1.0
 # Heart node, found once when the scene starts
 @onready var heart: Sprite2D = $"../../Heart"
 
-# Moves the enemy forward along the path
+
+# Moves the enemy along the path and turns it to face the movement
 func move_along_path(delta: float) -> void:
+	var old_x = position.x
 	progress += MOVE_SPEED * speed_multiplier * delta
+	if position.x < old_x:
+		$AnimatedSprite2D.flip_h = true
+	elif position.x > old_x:
+		$AnimatedSprite2D.flip_h = false
 
 # Slows the enemy down for a short time
 func slow(multiplier: float) -> void:
