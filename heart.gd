@@ -17,8 +17,8 @@ var current_health: int = MAX_HEALTH
 # Updates the tree frame to match current health
 func update_stage() -> void:
 	var stage: int = 0
-	for treshold in stages_thresholds:
-		if treshold >= current_health:
+	for threshold in stages_thresholds:
+		if threshold >= current_health:
 			stage += 1
 	frame = stage
 
