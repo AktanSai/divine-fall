@@ -112,7 +112,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if cell_position in busy_cells:
 			return
-		var tile = $Ground.get_cell_tile_data(cell)
+		var tile = $Grass.get_cell_tile_data(cell)
 		if tile == null or not tile.get_custom_data("buildable"):
 			return
 		var new_tower = GOD_SCENES.pick_random().instantiate()
