@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cpd5ai8d5j8uo" path="res://sprites/pixelcrawler/Trees/Model_02/Size_02.png" id="4_eow3j"]
 [ext_resource type="Texture2D" uid="uid://br120i0kb2k07" path="res://sprites/pixelcrawler/Props/Rocks.png" id="4_j5wjh"]
 [ext_resource type="Texture2D" uid="uid://bmy2tid2sk81p" path="res://sprites/pixelcrawler/Props/Vegetation.png" id="5_eow3j"]
-[ext_resource type="Texture2D" uid="uid://chk8diw5xkfce" path="res://sprites/yggdrasil.png" id="8_vef74"]
+[ext_resource type="Texture2D" uid="uid://dhbonwu7yfue6" path="res://sprites/yggdrasil_stages.png" id="8_vef74"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
 texture = ExtResource("3_vef74")
@@ -809,6 +809,7 @@ tile_set = SubResource("TileSet_s1fef")
 [node name="Heart" type="Sprite2D" parent="." unique_id=1261260832]
 position = Vector2(604, 240)
 texture = ExtResource("8_vef74")
+hframes = 5
 script = ExtResource("3_7jktm")
 
 [node name="EnemyPath" type="Path2D" parent="." unique_id=2011927043]

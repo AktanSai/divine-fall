@@ -5,12 +5,21 @@ const MAX_HEALTH: int = 100
 
 # Current health of heart
 var current_health: int = MAX_HEALTH
+# health values at which the tree changes to the next stage
+var stages_tresholds: Array[int] = [75, 50, 25, 0]
 
 # Health label found once
 @onready var health_label: Label = $"../HealthLabel"
 # Game node found once
 @onready var game: Node2D = $".."
 
+# Update tree sprite by stage of health
+func update_stage() -> void:
+	var stage: int = 0
+	for treshold in stages_tresholds:
+		if treshold >= current_health:
+			stage += 1
+	frame = stage 
 # Stops the game when the heart is destroyed
 func game_over() -> void:
 	game.end_game("Game Over!")
@@ -19,5 +28,6 @@ func game_over() -> void:
 func take_damage(damage: int) -> void:
 	current_health -= damage
 	health_label.text = "Health: " + str(current_health)
+	update_stage()
 	if current_health <= 0:
 		game_over()
