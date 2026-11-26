@@ -2,8 +2,23 @@
 
 [ext_resource type="PackedScene" uid="uid://db5q4iredri13" path="res://tower.tscn" id="1_hxde1"]
 [ext_resource type="Script" uid="uid://cfk4i2kg5063o" path="res://gods/thor.gd" id="2_6eey7"]
+[ext_resource type="Texture2D" uid="uid://c5oe1bvjpv27c" path="res://sprites/tower_thor.png" id="3_suy6k"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bnwnf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_suy6k")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Thor" unique_id=1481345104 instance=ExtResource("1_hxde1")]
 script = ExtResource("2_6eey7")
 damage_drop = 3
 tower_damage = 9
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1900584888]
+sprite_frames = SubResource("SpriteFrames_bnwnf")
