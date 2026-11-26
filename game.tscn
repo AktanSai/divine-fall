@@ -770,6 +770,7 @@ _data = {
 point_count = 7
 
 [node name="Game" type="Node2D" unique_id=1721000757]
+y_sort_enabled = true
 script = ExtResource("1_fc0e3")
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1064968651]
@@ -807,12 +808,14 @@ tile_map_data = PackedByteArray("AAABABAAAQAAAAAAAAABABEAAQAAAAEAAAABABIAAQAAAAI
 tile_set = SubResource("TileSet_s1fef")
 
 [node name="Heart" type="Sprite2D" parent="." unique_id=1261260832]
-position = Vector2(604, 240)
+position = Vector2(604, 304)
 texture = ExtResource("8_vef74")
+offset = Vector2(0, -64)
 hframes = 5
 script = ExtResource("3_7jktm")
 
 [node name="EnemyPath" type="Path2D" parent="." unique_id=2011927043]
+y_sort_enabled = true
 curve = SubResource("Curve2D_e2o6t")
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1889654256]
@@ -840,6 +843,7 @@ offset_bottom = 343.0
 [node name="EndScreen" type="VBoxContainer" parent="." unique_id=1089752665]
 process_mode = 3
 visible = false
+z_index = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
