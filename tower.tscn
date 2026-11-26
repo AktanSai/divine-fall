@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://db5q4iredri13"]
 
-[ext_resource type="Texture2D" uid="uid://bwyrak4igca2k" path="res://sprites/tower.png" id="1_k1sas"]
 [ext_resource type="Script" uid="uid://dufyho15q0cc0" path="res://tower.gd" id="1_vedim"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ee3x5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s1fef"]
 radius = 48.0
@@ -9,8 +10,10 @@ radius = 48.0
 [node name="Tower" type="Node2D" unique_id=1481345104]
 script = ExtResource("1_vedim")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=224664941]
-texture = ExtResource("1_k1sas")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1900584888]
+sprite_frames = SubResource("SpriteFrames_ee3x5")
+autoplay = "default"
+offset = Vector2(0, -32)
 
 [node name="Range" type="Area2D" parent="." unique_id=1643858559]
 

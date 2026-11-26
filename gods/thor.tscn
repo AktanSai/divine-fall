@@ -7,6 +7,3 @@
 script = ExtResource("2_6eey7")
 damage_drop = 3
 tower_damage = 9
-
-[node name="Sprite2D" parent="." index="0" unique_id=224664941]
-modulate = Color(1, 0.78431374, 0.06666667, 1)
