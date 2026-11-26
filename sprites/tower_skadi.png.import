@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://by68yf8xfjs0f"
-path="res://.godot/imported/yggdrasil4.png-3582bc7d22230e659808a22a50c0deba.ctex"
+uid="uid://782805etxc3m"
+path="res://.godot/imported/tower_skadi.png-4113c35f31b6df8928f9161be7bf256c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/yggdrasil4.png"
-dest_files=["res://.godot/imported/yggdrasil4.png-3582bc7d22230e659808a22a50c0deba.ctex"]
+source_file="res://sprites/tower_skadi.png"
+dest_files=["res://.godot/imported/tower_skadi.png-4113c35f31b6df8928f9161be7bf256c.ctex"]
 
 [params]
 

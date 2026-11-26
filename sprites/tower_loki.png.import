@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b56bj66g24s2h"
-path="res://.godot/imported/yggdrasil2.png-4c06f565bce278ce4fe74ab8bfcae16e.ctex"
+uid="uid://boy4c2wodscbu"
+path="res://.godot/imported/tower_loki.png-b5b43172060e838f9241d1bbdcd3cbb7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/yggdrasil2.png"
-dest_files=["res://.godot/imported/yggdrasil2.png-4c06f565bce278ce4fe74ab8bfcae16e.ctex"]
+source_file="res://sprites/tower_loki.png"
+dest_files=["res://.godot/imported/tower_loki.png-b5b43172060e838f9241d1bbdcd3cbb7.ctex"]
 
 [params]
 
