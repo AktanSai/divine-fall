@@ -33,9 +33,9 @@ var towers_placed: int = 0
 # Hint label found once
 @onready var hint_label: Label = $HintLabel
 # End screen found once
-@onready var end_screen: VBoxContainer = $EndScreen
+@onready var end_screen: NinePatchRect = $EndScreen
 # End label found once
-@onready var end_label: Label = $EndScreen/EndLabel
+@onready var end_label: Label = $EndScreen/EndContent/EndLabel
 
 # Shows the end screen with a message and stops the game
 func end_game(message: String) -> void:

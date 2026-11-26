@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://br120i0kb2k07" path="res://sprites/pixelcrawler/Props/Rocks.png" id="4_j5wjh"]
 [ext_resource type="Texture2D" uid="uid://bmy2tid2sk81p" path="res://sprites/pixelcrawler/Props/Vegetation.png" id="5_eow3j"]
 [ext_resource type="Texture2D" uid="uid://dhbonwu7yfue6" path="res://sprites/yggdrasil_stages.png" id="8_vef74"]
+[ext_resource type="Texture2D" uid="uid://b0rdf7ncito4w" path="res://sprites/ui_panel.png" id="10_hve3p"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
 texture = ExtResource("3_vef74")
@@ -840,30 +841,41 @@ offset_top = 320.0
 offset_right = 440.0
 offset_bottom = 343.0
 
-[node name="EndScreen" type="VBoxContainer" parent="." unique_id=1089752665]
+[node name="EndScreen" type="NinePatchRect" parent="." unique_id=1050904443]
 process_mode = 3
 visible = false
 z_index = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 280.0
-offset_top = 140.0
-offset_right = 345.0
-offset_bottom = 198.0
+offset_left = 240.0
+offset_top = 160.0
+offset_right = 400.0
+offset_bottom = 240.0
+texture = ExtResource("10_hve3p")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="EndContent" type="VBoxContainer" parent="EndScreen" unique_id=1089752665]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+alignment = 1
 
-[node name="EndLabel" type="Label" parent="EndScreen" unique_id=1521388467]
+[node name="EndLabel" type="Label" parent="EndScreen/EndContent" unique_id=1521388467]
 layout_mode = 2
 
-[node name="RestartButton" type="Button" parent="EndScreen" unique_id=8808567]
+[node name="RestartButton" type="Button" parent="EndScreen/EndContent" unique_id=8808567]
 layout_mode = 2
 text = "Restart"
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
-[connection signal="pressed" from="EndScreen/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="EndScreen/EndContent/RestartButton" to="." method="_on_restart_button_pressed"]
