@@ -39,11 +39,22 @@ var towers_placed: int = 0
 # End label found once
 @onready var end_label: Label = $EndScreen/EndContent/EndLabel
 
-# Return cursor position
+# Returns true if a tower can be placed on the cell
+func can_build(cell: Vector2i) -> bool:
+	if $Ground.to_global($Ground.map_to_local(cell)) in busy_cells:
+		return false
+	var tile = $Grass.get_cell_tile_data(cell)
+	if tile == null or not tile.get_custom_data("buildable"):
+		return false
+	return true
+
+# Returns the cell under the mouse
+func get_mouse_cell() -> Vector2i:
+	return $Ground.local_to_map($Ground.to_local(get_global_mouse_position()))
+
+# Returns the center of the cell under the mouse
 func get_mouse_cell_position() -> Vector2:
-	var mouse_position = get_global_mouse_position()
-	var cell = $Ground.local_to_map($Ground.to_local(mouse_position))
-	return $Ground.to_global($Ground.map_to_local(cell))
+	return $Ground.to_global($Ground.map_to_local(get_mouse_cell()))
 
 # Shows the end screen with a message and stops the game
 func end_game(message: String) -> void:
@@ -111,16 +122,13 @@ func _on_spawn_timer_timeout() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		var cell_position = get_mouse_cell_position()
-		var cell = $Ground.local_to_map($Ground.to_local(get_global_mouse_position()))
+		var cell = get_mouse_cell()
 		if is_choose_time:
 			choose_tower(cell_position)
 			return
 		if not is_build_time:
 			return
-		if cell_position in busy_cells:
-			return
-		var tile = $Grass.get_cell_tile_data(cell)
-		if tile == null or not tile.get_custom_data("buildable"):
+		if not can_build(cell):
 			return
 		var new_tower = GOD_SCENES.pick_random().instantiate()
 		new_tower.position = cell_position
@@ -138,6 +146,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	check_wave_end()
 	cell_cursor.position = get_mouse_cell_position()
+	if can_build(get_mouse_cell()):
+		cell_cursor.frame = 0
+	else:
+		cell_cursor.frame = 1
 
 # Shows the starting wave when the game starts
 func _ready() -> void:
