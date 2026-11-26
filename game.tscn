@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bmy2tid2sk81p" path="res://sprites/pixelcrawler/Props/Vegetation.png" id="5_eow3j"]
 [ext_resource type="Texture2D" uid="uid://dhbonwu7yfue6" path="res://sprites/yggdrasil_stages.png" id="8_vef74"]
 [ext_resource type="Texture2D" uid="uid://b0rdf7ncito4w" path="res://sprites/ui_panel.png" id="10_hve3p"]
+[ext_resource type="Texture2D" uid="uid://don6hn8oavpv2" path="res://sprites/cell_cursor.png" id="11_mfdv2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
 texture = ExtResource("3_vef74")
@@ -889,6 +890,10 @@ offset_left = 400.0
 offset_top = 16.0
 offset_right = 440.0
 offset_bottom = 39.0
+
+[node name="CellCursor" type="Sprite2D" parent="." unique_id=889599434]
+texture = ExtResource("11_mfdv2")
+hframes = 2
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="EndScreen/EndContent/RestartButton" to="." method="_on_restart_button_pressed"]

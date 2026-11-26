@@ -28,6 +28,8 @@ var is_choose_time: bool = false
 # How many tower were placed this round
 var towers_placed: int = 0
 
+# Cell cursor found once
+@onready var cell_cursor: Sprite2D = $CellCursor
 # Wave label found once
 @onready var wave_label: Label = $BottomPanel/WaveLabel
 # Hint label found once
@@ -36,6 +38,12 @@ var towers_placed: int = 0
 @onready var end_screen: NinePatchRect = $EndScreen
 # End label found once
 @onready var end_label: Label = $EndScreen/EndContent/EndLabel
+
+# Return cursor position
+func get_mouse_cell_position() -> Vector2:
+	var mouse_position = get_global_mouse_position()
+	var cell = $Ground.local_to_map($Ground.to_local(mouse_position))
+	return $Ground.to_global($Ground.map_to_local(cell))
 
 # Shows the end screen with a message and stops the game
 func end_game(message: String) -> void:
@@ -102,9 +110,8 @@ func _on_spawn_timer_timeout() -> void:
 # Places a tower on the clicked cell
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		var mouse_position = get_global_mouse_position()
-		var cell = $Ground.local_to_map($Ground.to_local(mouse_position))
-		var cell_position = $Ground.to_global($Ground.map_to_local(cell))
+		var cell_position = get_mouse_cell_position()
+		var cell = $Ground.local_to_map($Ground.to_local(get_global_mouse_position()))
 		if is_choose_time:
 			choose_tower(cell_position)
 			return
@@ -130,12 +137,12 @@ func _unhandled_input(event: InputEvent) -> void:
 # Checks every frame if the wave is over
 func _process(_delta: float) -> void:
 	check_wave_end()
+	cell_cursor.position = get_mouse_cell_position()
 
 # Shows the starting wave when the game starts
 func _ready() -> void:
 	update_wave_label()
 	show_build_hint()
-
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
