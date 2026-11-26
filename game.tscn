@@ -822,25 +822,6 @@ curve = SubResource("Curve2D_e2o6t")
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1889654256]
 wait_time = 1.5
 
-[node name="HealthLabel" type="Label" parent="." unique_id=831956366]
-offset_left = 16.0
-offset_top = 320.0
-offset_right = 78.0
-offset_bottom = 343.0
-text = "Health: 100"
-
-[node name="WaveLabel" type="Label" parent="." unique_id=310987817]
-offset_left = 288.0
-offset_top = 320.0
-offset_right = 348.0
-offset_bottom = 343.0
-
-[node name="HintLabel" type="Label" parent="." unique_id=1372815415]
-offset_left = 400.0
-offset_top = 320.0
-offset_right = 440.0
-offset_bottom = 343.0
-
 [node name="EndScreen" type="NinePatchRect" parent="." unique_id=1050904443]
 process_mode = 3
 visible = false
@@ -876,6 +857,38 @@ layout_mode = 2
 [node name="RestartButton" type="Button" parent="EndScreen/EndContent" unique_id=8808567]
 layout_mode = 2
 text = "Restart"
+
+[node name="BottomPanel" type="NinePatchRect" parent="." unique_id=1227951919]
+offset_top = 304.0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("10_hve3p")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="HealthLabel" type="Label" parent="BottomPanel" unique_id=831956366]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 104.0
+offset_bottom = 39.0
+text = "Health: 100"
+
+[node name="WaveLabel" type="Label" parent="BottomPanel" unique_id=310987817]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 16.0
+offset_right = 348.0
+offset_bottom = 39.0
+
+[node name="HintLabel" type="Label" parent="BottomPanel" unique_id=1372815415]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 16.0
+offset_right = 440.0
+offset_bottom = 39.0
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="EndScreen/EndContent/RestartButton" to="." method="_on_restart_button_pressed"]

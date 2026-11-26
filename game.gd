@@ -29,9 +29,9 @@ var is_choose_time: bool = false
 var towers_placed: int = 0
 
 # Wave label found once
-@onready var wave_label: Label = $WaveLabel
+@onready var wave_label: Label = $BottomPanel/WaveLabel
 # Hint label found once
-@onready var hint_label: Label = $HintLabel
+@onready var hint_label: Label = $BottomPanel/HintLabel
 # End screen found once
 @onready var end_screen: NinePatchRect = $EndScreen
 # End label found once
