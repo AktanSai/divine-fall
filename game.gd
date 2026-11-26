@@ -146,6 +146,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	check_wave_end()
 	cell_cursor.position = get_mouse_cell_position()
+	cell_cursor.visible = is_build_time
 	if can_build(get_mouse_cell()):
 		cell_cursor.frame = 0
 	else:

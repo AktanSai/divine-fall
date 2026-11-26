@@ -892,6 +892,7 @@ offset_right = 440.0
 offset_bottom = 39.0
 
 [node name="CellCursor" type="Sprite2D" parent="." unique_id=889599434]
+modulate = Color(1, 1, 1, 0.7058824)
 texture = ExtResource("11_mfdv2")
 hframes = 2
 
