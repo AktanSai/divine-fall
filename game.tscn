@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bmy2tid2sk81p" path="res://sprites/pixelcrawler/Props/Vegetation.png" id="5_eow3j"]
 [ext_resource type="Texture2D" uid="uid://dhbonwu7yfue6" path="res://sprites/yggdrasil_stages.png" id="8_vef74"]
 [ext_resource type="Texture2D" uid="uid://b0rdf7ncito4w" path="res://sprites/ui_panel.png" id="10_hve3p"]
+[ext_resource type="Texture2D" uid="uid://eohytjmsie1j" path="res://sprites/ui_icons.png" id="11_iotsf"]
 [ext_resource type="Texture2D" uid="uid://don6hn8oavpv2" path="res://sprites/cell_cursor.png" id="11_mfdv2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
@@ -771,6 +772,18 @@ _data = {
 }
 point_count = 7
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1fef"]
+atlas = ExtResource("11_iotsf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khhxn"]
+atlas = ExtResource("11_iotsf")
+region = Rect2(16, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsuaf"]
+atlas = ExtResource("11_iotsf")
+region = Rect2(32, 0, 16, 0)
+
 [node name="Game" type="Node2D" unique_id=1721000757]
 y_sort_enabled = true
 script = ExtResource("1_fc0e3")
@@ -869,27 +882,64 @@ patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
 
-[node name="HealthLabel" type="Label" parent="BottomPanel" unique_id=831956366]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 104.0
-offset_bottom = 39.0
-text = "Health: 100"
+[node name="BottomBar" type="HBoxContainer" parent="BottomPanel" unique_id=1283214433]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
 
-[node name="WaveLabel" type="Label" parent="BottomPanel" unique_id=310987817]
-layout_mode = 0
-offset_left = 288.0
-offset_top = 16.0
-offset_right = 348.0
-offset_bottom = 39.0
+[node name="HealthBox" type="HBoxContainer" parent="BottomPanel/BottomBar" unique_id=1560793626]
+layout_mode = 2
 
-[node name="HintLabel" type="Label" parent="BottomPanel" unique_id=1372815415]
-layout_mode = 0
-offset_left = 400.0
-offset_top = 16.0
-offset_right = 440.0
-offset_bottom = 39.0
+[node name="HealthIcon" type="TextureRect" parent="BottomPanel/BottomBar/HealthBox" unique_id=1840903159]
+layout_mode = 2
+texture = SubResource("AtlasTexture_s1fef")
+stretch_mode = 3
+
+[node name="HealthLabel" type="Label" parent="BottomPanel/BottomBar/HealthBox" unique_id=831956366]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100"
+
+[node name="WaveBox" type="HBoxContainer" parent="BottomPanel/BottomBar" unique_id=1135207961]
+layout_mode = 2
+
+[node name="WaveIcon" type="TextureRect" parent="BottomPanel/BottomBar/WaveBox" unique_id=1094650393]
+layout_mode = 2
+texture = SubResource("AtlasTexture_khhxn")
+stretch_mode = 3
+
+[node name="WaveLabel" type="Label" parent="BottomPanel/BottomBar/WaveBox" unique_id=310987817]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TowerBox" type="HBoxContainer" parent="BottomPanel/BottomBar" unique_id=1793845698]
+layout_mode = 2
+
+[node name="TowerIcon" type="TextureRect" parent="BottomPanel/BottomBar/TowerBox" unique_id=2036741283]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qsuaf")
+stretch_mode = 3
+
+[node name="TowerLabel" type="Label" parent="BottomPanel/BottomBar/TowerBox" unique_id=1513636764]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0/5"
+
+[node name="HintPanel" type="PanelContainer" parent="BottomPanel/BottomBar" unique_id=1417170118]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HintLabel" type="Label" parent="BottomPanel/BottomBar/HintPanel" unique_id=1372815415]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="CellCursor" type="Sprite2D" parent="." unique_id=889599434]
 modulate = Color(1, 1, 1, 0.7058824)

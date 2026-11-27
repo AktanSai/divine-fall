@@ -14,7 +14,7 @@ const MAX_HEALTH: int = 100
 var current_health: int = MAX_HEALTH
 
 # Health label found once
-@onready var health_label: Label = $"../BottomPanel/HealthLabel"
+@onready var health_label: Label = %HealthLabel
 # Game node found once
 @onready var game: Node2D = $".."
 

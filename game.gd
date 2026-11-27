@@ -31,9 +31,9 @@ var towers_placed: int = 0
 # Cell cursor found once
 @onready var cell_cursor: Sprite2D = $CellCursor
 # Wave label found once
-@onready var wave_label: Label = $BottomPanel/WaveLabel
+@onready var wave_label: Label = %WaveLabel
 # Hint label found once
-@onready var hint_label: Label = $BottomPanel/HintLabel
+@onready var hint_label: Label = %HintLabel
 # End screen found once
 @onready var end_screen: NinePatchRect = $EndScreen
 # End label found once
@@ -80,7 +80,7 @@ func check_wave_end() -> void:
 
 # Shows the current wave on the screen
 func update_wave_label() -> void:
-	wave_label.text = "Wave: " + str(current_wave) + "/" + str(max_waves)
+	wave_label.text = str(current_wave) + "/" + str(max_waves)
 
 # Finds which tower of this round player clicked
 func choose_tower(cell_position: Vector2) -> void:
