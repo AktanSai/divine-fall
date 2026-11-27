@@ -1,7 +1,7 @@
 extends Node2D
 
 # Enemy template
-const ENEMY_SCENE = preload("res://enemy.tscn")
+const ENEMY_SCENE: Array = [preload("res://enemy.tscn"), preload("res://enemies/orc_warrior.tscn"), preload("res://enemies/skeleton_rogue.tscn")]
 # Templates of all gods that can appear as towers
 const GOD_SCENES: Array = [preload("res://gods/loki.tscn"), preload("res://gods/skadi.tscn"), preload("res://gods/thor.tscn")]
 # How many towers the player places each round
@@ -13,6 +13,8 @@ const TOWERS_PER_ROUND: int = 5
 # Number of waves to win
 @export var max_waves: int = 10
 
+# Enemy type in current round
+var wave_enemy_scene: PackedScene
 # How many enemies have been spawned in this wave
 var enemies_spawned: int = 0
 # Cells that already have a tower
@@ -40,6 +42,15 @@ var towers_placed: int = 0
 @onready var end_label: Label = $EndScreen/EndContent/EndLabel
 # Tower label found once
 @onready var tower_label: Label = %TowerLabel
+
+# Returns enemy scenes allowed in the current wave
+func get_available_enemies() -> Array:
+	var available = [ENEMY_SCENE[0]]
+	if current_wave >= 2:
+		available.append(ENEMY_SCENE[2])
+	if current_wave >= 4:
+		available.append(ENEMY_SCENE[1])
+	return available
 
 # Returns true if a tower can be placed on the cell
 func can_build(cell: Vector2i) -> bool:
@@ -102,6 +113,7 @@ func keep_tower(chosen: Node2D) -> void:
 	update_tower_label()
 	is_choose_time = false
 	show_hint("Defend the heart!")
+	wave_enemy_scene = get_available_enemies().pick_random()
 	$SpawnTimer.start()
 
 # Moves to the next round and lets the player build
@@ -115,7 +127,7 @@ func start_build_phase() -> void:
 
 # Spawns a new enemy at the start of the path
 func _on_spawn_timer_timeout() -> void:
-	var new_enemy = ENEMY_SCENE.instantiate()
+	var new_enemy = wave_enemy_scene.instantiate()
 	new_enemy.max_health += health_per_wave * (current_wave - 1)
 	$EnemyPath.add_child(new_enemy)
 	enemies_spawned += 1
