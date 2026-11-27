@@ -11,7 +11,7 @@ const TOWERS_PER_ROUND: int = 5
 # Extra enemy health added each wave
 @export var health_per_wave: int = 10
 # Number of waves to win
-@export var max_waves: int = 10
+@export var max_waves : int = 10
 # First wave where skeleton rogues can appear
 @export var rogue_start_wave: int = 2
 # First wave where orc warrior can appear

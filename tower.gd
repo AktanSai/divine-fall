@@ -1,5 +1,7 @@
 extends Node2D
 
+# Clicked signal
+signal clicked(tower_clicked: Node2D)
 # Damage dealt by one shot
 @export var tower_damage: int = 10
 
@@ -22,3 +24,8 @@ func _on_range_area_exited(area: Area2D) -> void:
 func _on_shoot_timer_timeout() -> void:
 	if enemies.size() > 0:
 		enemies[0].take_damage(tower_damage)
+
+
+func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		clicked.emit(self)

@@ -7,6 +7,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_s1fef"]
 radius = 48.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1fef"]
+size = Vector2(26, 62)
+
 [node name="Tower" type="Node2D" unique_id=1481345104]
 script = ExtResource("1_vedim")
 
@@ -23,6 +26,13 @@ shape = SubResource("CircleShape2D_s1fef")
 [node name="ShootTimer" type="Timer" parent="." unique_id=1905085353]
 autostart = true
 
+[node name="ClickArea" type="Area2D" parent="." unique_id=1746721711]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=1081466748]
+position = Vector2(0, -23)
+shape = SubResource("RectangleShape2D_s1fef")
+
 [connection signal="area_entered" from="Range" to="." method="_on_range_area_entered"]
 [connection signal="area_exited" from="Range" to="." method="_on_range_area_exited"]
 [connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
+[connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]
