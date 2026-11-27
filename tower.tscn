@@ -13,7 +13,7 @@ script = ExtResource("1_vedim")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1900584888]
 sprite_frames = SubResource("SpriteFrames_ee3x5")
 autoplay = "default"
-offset = Vector2(0, -16)
+offset = Vector2(0, -24)
 
 [node name="Range" type="Area2D" parent="." unique_id=1643858559]
 

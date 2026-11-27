@@ -111,7 +111,7 @@ func start_build_phase() -> void:
 	update_wave_label()
 	update_tower_label()
 	is_build_time = true
-	hint_label.text = "Place your towers"
+	show_hint("Place your towers")
 
 # Spawns a new enemy at the start of the path
 func _on_spawn_timer_timeout() -> void:
@@ -160,7 +160,7 @@ func _process(_delta: float) -> void:
 func _ready() -> void:
 	update_wave_label()
 	update_tower_label()
-	hint_label.text = "Place your towers"
+	show_hint("Place your towers")
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
