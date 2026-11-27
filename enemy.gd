@@ -1,10 +1,9 @@
 extends PathFollow2D
 
 # Enemy speed in pixels per second
-const MOVE_SPEED: int = 40
+@export var move_speed: int = 40
 # Damage dealt to the heart on arrival
-const DAMAGE: int = 10
-
+@export var damage: int = 10
 # Enemy start max health
 @export var max_health: int = 30
 
@@ -27,7 +26,7 @@ func die() -> void:
 # Moves the enemy along the path and turns it to face the movement
 func move_along_path(delta: float) -> void:
 	var old_x = position.x
-	progress += MOVE_SPEED * speed_multiplier * delta
+	progress += move_speed * speed_multiplier * delta
 	if position.x < old_x:
 		$AnimatedSprite2D.flip_h = true
 	elif position.x > old_x:
@@ -41,14 +40,14 @@ func slow(multiplier: float) -> void:
 # Damages the heart and removes the enemy when it reaches the end of the path
 func deal_damage() -> void:
 	if progress_ratio >= 1.0:
-		heart.take_damage(DAMAGE)
+		heart.take_damage(damage)
 		queue_free()
 
 # Reduces health by the given damage and kills the enemy at zero
-func take_damage(damage: int) -> void:
+func take_damage(damage_hit: int) -> void:
 	if is_dead:
 		return
-	current_health -= damage
+	current_health -= damage_hit
 	if current_health <= 0:
 		die()
 
