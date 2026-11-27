@@ -11,7 +11,7 @@ const TOWERS_PER_ROUND: int = 5
 # Extra enemy health added each wave
 @export var health_per_wave: int = 10
 # Number of waves to win
-@export var max_waves : int = 10
+@export var max_waves: int = 10
 # First wave where skeleton rogues can appear
 @export var rogue_start_wave: int = 2
 # First wave where orc warrior can appear
@@ -100,11 +100,11 @@ func update_wave_label() -> void:
 	wave_label.text = str(current_wave) + "/" + str(max_waves)
 
 # Finds which tower of this round player clicked
-func choose_tower(cell_position: Vector2) -> void:
-	for tower in towers_current_round:
-		if tower.position == cell_position:
-			keep_tower(tower)
-			return
+func choose_tower(tower: Node2D) -> void:
+	if not is_choose_time:
+		return
+	if tower in towers_current_round:
+		keep_tower(tower)
 
 # Keeps the chosen tower, removes the others and starts the wave
 func keep_tower(chosen: Node2D) -> void:
@@ -143,14 +143,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		var cell_position = get_mouse_cell_position()
 		var cell = get_mouse_cell()
-		if is_choose_time:
-			choose_tower(cell_position)
-			return
 		if not is_build_time:
 			return
 		if not can_build(cell):
 			return
 		var new_tower = GOD_SCENES.pick_random().instantiate()
+		new_tower.clicked.connect(choose_tower)
 		new_tower.position = cell_position
 		towers_placed += 1
 		update_tower_label()
@@ -161,6 +159,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		add_child(new_tower)
 		busy_cells.append(cell_position)
 		towers_current_round.append(new_tower)
+		# Stop this click from also choosing the new tower
+		get_viewport().set_input_as_handled()
 
 # Checks every frame if the wave is over
 func _process(_delta: float) -> void:

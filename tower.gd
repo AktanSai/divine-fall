@@ -1,6 +1,6 @@
 extends Node2D
 
-# Clicked signal
+# Sent when the player clicks on the tower
 signal clicked(tower_clicked: Node2D)
 # Damage dealt by one shot
 @export var tower_damage: int = 10
