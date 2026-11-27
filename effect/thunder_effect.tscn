@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://clx8yx85t8j35"]
 
 [ext_resource type="Texture2D" uid="uid://dlmbj5u5ypeml" path="res://sprites/thunder_sprite.png" id="1_b7b0s"]
-[ext_resource type="Script" uid="uid://cewmr3xnaqbol" path="res://effect/thunder_effect.gd" id="2_ll0hw"]
+[ext_resource type="Script" uid="uid://bkvsqlx3c1lyg" path="res://effect/effect.gd" id="2_b7b0s"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m0lrl"]
 atlas = ExtResource("1_b7b0s")
@@ -78,6 +78,6 @@ animations = [{
 sprite_frames = SubResource("SpriteFrames_mvnwv")
 autoplay = "default"
 offset = Vector2(0, -32)
-script = ExtResource("2_ll0hw")
+script = ExtResource("2_b7b0s")
 
 [connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

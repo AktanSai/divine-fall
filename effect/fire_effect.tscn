@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://d0em4i5rebcfs"]
+
+[ext_resource type="Texture2D" uid="uid://dyaffpx3oehgb" path="res://sprites/pixelcrawler/Effects/Fire_02-Sheet.png" id="1_jpr8y"]
+[ext_resource type="Script" uid="uid://bkvsqlx3c1lyg" path="res://effect/effect.gd" id="2_jpr8y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isnca"]
+atlas = ExtResource("1_jpr8y")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8qlm"]
+atlas = ExtResource("1_jpr8y")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhir2"]
+atlas = ExtResource("1_jpr8y")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kiav"]
+atlas = ExtResource("1_jpr8y")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mvnwv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_isnca")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8qlm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhir2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kiav")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="FireEffect" type="AnimatedSprite2D" unique_id=1175042584]
+sprite_frames = SubResource("SpriteFrames_mvnwv")
+autoplay = "default"
+offset = Vector2(0, -8)
+script = ExtResource("2_jpr8y")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
