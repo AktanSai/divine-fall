@@ -1,7 +1,7 @@
 extends Node2D
 
 # Enemy template
-const ENEMY_SCENE = preload("res://enemy.tscn")
+const ENEMY_SCENE = preload("res://skeleton_rogue.tscn")
 # Templates of all gods that can appear as towers
 const GOD_SCENES: Array = [preload("res://gods/loki.tscn"), preload("res://gods/skadi.tscn"), preload("res://gods/thor.tscn")]
 # How many towers the player places each round

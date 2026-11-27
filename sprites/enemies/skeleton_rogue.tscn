@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://clv4t0jwyh4j5"]
+
+[ext_resource type="PackedScene" uid="uid://dts2xy1mhlhag" path="res://enemy.tscn" id="1_e0130"]
+[ext_resource type="Texture2D" uid="uid://dp3sb3hakkt3f" path="res://sprites/enemies/Skeleton - Rogue/Death/Death-Sheet.png" id="2_pxhqf"]
+[ext_resource type="Texture2D" uid="uid://icoyhjqapc1k" path="res://sprites/enemies/Skeleton - Rogue/Run/Run-Sheet.png" id="3_dt6kx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bdxi"]
+atlas = ExtResource("2_pxhqf")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5ea4"]
+atlas = ExtResource("2_pxhqf")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hoyg"]
+atlas = ExtResource("2_pxhqf")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn38y"]
+atlas = ExtResource("2_pxhqf")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cprum"]
+atlas = ExtResource("2_pxhqf")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqgs3"]
+atlas = ExtResource("2_pxhqf")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00732"]
+atlas = ExtResource("3_dt6kx")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he5ne"]
+atlas = ExtResource("3_dt6kx")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5yo1l"]
+atlas = ExtResource("3_dt6kx")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unp0u"]
+atlas = ExtResource("3_dt6kx")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dmwa"]
+atlas = ExtResource("3_dt6kx")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2psv"]
+atlas = ExtResource("3_dt6kx")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ha4b2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bdxi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5ea4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hoyg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kn38y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cprum")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqgs3")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00732")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_he5ne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5yo1l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unp0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dmwa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2psv")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[node name="SkeletonRogue" unique_id=1838159124 instance=ExtResource("1_e0130")]
+move_speed = 70
+damage = 5
+max_health = 15
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1862547673]
+sprite_frames = SubResource("SpriteFrames_ha4b2")
+animation = &"walk"
