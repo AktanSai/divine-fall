@@ -68,7 +68,7 @@ func end_game(message: String) -> void:
 func show_hint(hint: String) -> void:
 	hint_label.text = hint
 
-# Shows how many towers are placed this round
+# Updates the tower counter label
 func update_tower_label() -> void:
 	tower_label.text = str(towers_placed) + "/" + str(TOWERS_PER_ROUND)
 
