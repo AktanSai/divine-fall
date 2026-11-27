@@ -778,11 +778,11 @@ region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_khhxn"]
 atlas = ExtResource("11_iotsf")
-region = Rect2(16, 0, 16, 0)
+region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qsuaf"]
 atlas = ExtResource("11_iotsf")
-region = Rect2(32, 0, 16, 0)
+region = Rect2(32, 0, 16, 16)
 
 [node name="Game" type="Node2D" unique_id=1721000757]
 y_sort_enabled = true
@@ -907,6 +907,7 @@ stretch_mode = 3
 unique_name_in_owner = true
 layout_mode = 2
 text = "100"
+vertical_alignment = 1
 
 [node name="WaveBox" type="HBoxContainer" parent="BottomPanel/BottomBar" unique_id=1135207961]
 layout_mode = 2
@@ -919,6 +920,7 @@ stretch_mode = 3
 [node name="WaveLabel" type="Label" parent="BottomPanel/BottomBar/WaveBox" unique_id=310987817]
 unique_name_in_owner = true
 layout_mode = 2
+vertical_alignment = 1
 
 [node name="TowerBox" type="HBoxContainer" parent="BottomPanel/BottomBar" unique_id=1793845698]
 layout_mode = 2
@@ -932,6 +934,7 @@ stretch_mode = 3
 unique_name_in_owner = true
 layout_mode = 2
 text = "0/5"
+vertical_alignment = 1
 
 [node name="HintPanel" type="PanelContainer" parent="BottomPanel/BottomBar" unique_id=1417170118]
 layout_mode = 2
@@ -940,6 +943,8 @@ size_flags_horizontal = 3
 [node name="HintLabel" type="Label" parent="BottomPanel/BottomBar/HintPanel" unique_id=1372815415]
 unique_name_in_owner = true
 layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CellCursor" type="Sprite2D" parent="." unique_id=889599434]
 modulate = Color(1, 1, 1, 0.7058824)
