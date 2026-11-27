@@ -6,6 +6,8 @@ extends PathFollow2D
 @export var damage: int = 10
 # Enemy start max health
 @export var max_health: int = 30
+# Sprite offset used during the death animation
+@export var death_offset: Vector2 = Vector2(0, -32)
 
 # Enemy current health
 var current_health: int
@@ -20,6 +22,7 @@ var is_dead: bool = false
 # Marks the enemy as dead, plays the death animation and turns off its hitbox
 func die() -> void:
 	is_dead = true
+	$AnimatedSprite2D.offset = death_offset
 	$AnimatedSprite2D.play("death")
 	$HitBox/CollisionShape2D.set_deferred("disabled", true)
 

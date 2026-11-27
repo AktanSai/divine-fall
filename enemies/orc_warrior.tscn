@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://c452jm7neinck"]
+
+[ext_resource type="PackedScene" uid="uid://dts2xy1mhlhag" path="res://enemy.tscn" id="1_ylgdf"]
+[ext_resource type="Texture2D" uid="uid://8hbumyyeru1d" path="res://sprites/enemies/Orc - Warrior/Death/Death-Sheet.png" id="2_vfky8"]
+[ext_resource type="Texture2D" uid="uid://cj65gbx0gi7f1" path="res://sprites/enemies/Orc - Warrior/Run/Run-Sheet.png" id="3_qtba5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlfmj"]
+atlas = ExtResource("2_vfky8")
+region = Rect2(0, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1eyn"]
+atlas = ExtResource("2_vfky8")
+region = Rect2(96, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dvvpy"]
+atlas = ExtResource("2_vfky8")
+region = Rect2(192, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w20gl"]
+atlas = ExtResource("2_vfky8")
+region = Rect2(288, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi1rx"]
+atlas = ExtResource("2_vfky8")
+region = Rect2(384, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rffjj"]
+atlas = ExtResource("2_vfky8")
+region = Rect2(480, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrwap"]
+atlas = ExtResource("3_qtba5")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8k7bt"]
+atlas = ExtResource("3_qtba5")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1il5"]
+atlas = ExtResource("3_qtba5")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydp4y"]
+atlas = ExtResource("3_qtba5")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_muqco"]
+atlas = ExtResource("3_qtba5")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20tt8"]
+atlas = ExtResource("3_qtba5")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pabyx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlfmj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1eyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dvvpy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w20gl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wi1rx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rffjj")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrwap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8k7bt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1il5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydp4y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_muqco")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20tt8")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[node name="OrcWarrior" unique_id=1838159124 instance=ExtResource("1_ylgdf")]
+move_speed = 25
+damage = 25
+max_health = 80
+death_offset = Vector2(0, -40)
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1862547673]
+sprite_frames = SubResource("SpriteFrames_pabyx")
+frame = 5
+frame_progress = 1.0
