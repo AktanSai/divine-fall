@@ -1,7 +1,7 @@
 extends Node2D
 
-# Enemy template
-const ENEMY_SCENE: Array = [preload("res://enemy.tscn"), preload("res://enemies/orc_warrior.tscn"), preload("res://enemies/skeleton_rogue.tscn")]
+# Enemy templates, from weakest to strongest
+const ENEMY_SCENES: Array = [preload("res://enemy.tscn"), preload("res://enemies/skeleton_rogue.tscn"), preload("res://enemies/orc_warrior.tscn")]
 # Templates of all gods that can appear as towers
 const GOD_SCENES: Array = [preload("res://gods/loki.tscn"), preload("res://gods/skadi.tscn"), preload("res://gods/thor.tscn")]
 # How many towers the player places each round
@@ -12,8 +12,12 @@ const TOWERS_PER_ROUND: int = 5
 @export var health_per_wave: int = 10
 # Number of waves to win
 @export var max_waves: int = 10
+# First wave where skeleton rogues can appear
+@export var rogue_start_wave: int = 2
+# First wave where orc warrior can appear
+@export var orc_start_wave: int = 4
 
-# Enemy type in current round
+# Enemy type in current wave
 var wave_enemy_scene: PackedScene
 # How many enemies have been spawned in this wave
 var enemies_spawned: int = 0
@@ -45,11 +49,11 @@ var towers_placed: int = 0
 
 # Returns enemy scenes allowed in the current wave
 func get_available_enemies() -> Array:
-	var available = [ENEMY_SCENE[0]]
-	if current_wave >= 2:
-		available.append(ENEMY_SCENE[2])
-	if current_wave >= 4:
-		available.append(ENEMY_SCENE[1])
+	var available = [ENEMY_SCENES[0]]
+	if current_wave >= rogue_start_wave:
+		available.append(ENEMY_SCENES[1])
+	if current_wave >= orc_start_wave:
+		available.append(ENEMY_SCENES[2])
 	return available
 
 # Returns true if a tower can be placed on the cell
