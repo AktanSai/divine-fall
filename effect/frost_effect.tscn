@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bdfy6pq85lr35"]
+
+[ext_resource type="Texture2D" uid="uid://dfa4dayoyr20i" path="res://sprites/skadi_frost.png" id="1_h1wnt"]
+[ext_resource type="Script" uid="uid://bkvsqlx3c1lyg" path="res://effect/effect.gd" id="2_a6d2d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7m3u7"]
+atlas = ExtResource("1_h1wnt")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkgl1"]
+atlas = ExtResource("1_h1wnt")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6d7hs"]
+atlas = ExtResource("1_h1wnt")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6msr6"]
+atlas = ExtResource("1_h1wnt")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7y12"]
+atlas = ExtResource("1_h1wnt")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71aco"]
+atlas = ExtResource("1_h1wnt")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18dnx"]
+atlas = ExtResource("1_h1wnt")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s1fef"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7m3u7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkgl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6d7hs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6msr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7y12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71aco")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18dnx")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="FrostEffect" type="AnimatedSprite2D" unique_id=1616004492]
+sprite_frames = SubResource("SpriteFrames_s1fef")
+autoplay = "default"
+offset = Vector2(0, -16)
+script = ExtResource("2_a6d2d")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
