@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://b0rdf7ncito4w" path="res://sprites/ui_panel.png" id="10_hve3p"]
 [ext_resource type="Texture2D" uid="uid://eohytjmsie1j" path="res://sprites/ui_icons.png" id="11_iotsf"]
 [ext_resource type="Texture2D" uid="uid://don6hn8oavpv2" path="res://sprites/cell_cursor.png" id="11_mfdv2"]
+[ext_resource type="LabelSettings" uid="uid://753j3dahy43u" path="res://ui/hud_label.tres" id="12_215e1"]
+[ext_resource type="LabelSettings" uid="uid://vtu05b7hw76e" path="res://ui/hint_label.tres" id="13_7sc4i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
 texture = ExtResource("3_vef74")
@@ -784,6 +786,16 @@ region = Rect2(16, 0, 16, 16)
 atlas = ExtResource("11_iotsf")
 region = Rect2(32, 0, 16, 16)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvd0g"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+bg_color = Color(0.15686275, 0.08627451, 0.07450981, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
 [node name="Game" type="Node2D" unique_id=1721000757]
 y_sort_enabled = true
 script = ExtResource("1_fc0e3")
@@ -907,6 +919,7 @@ stretch_mode = 3
 unique_name_in_owner = true
 layout_mode = 2
 text = "100"
+label_settings = ExtResource("12_215e1")
 vertical_alignment = 1
 
 [node name="WaveBox" type="HBoxContainer" parent="BottomPanel/BottomBar" unique_id=1135207961]
@@ -920,6 +933,7 @@ stretch_mode = 3
 [node name="WaveLabel" type="Label" parent="BottomPanel/BottomBar/WaveBox" unique_id=310987817]
 unique_name_in_owner = true
 layout_mode = 2
+label_settings = ExtResource("12_215e1")
 vertical_alignment = 1
 
 [node name="TowerBox" type="HBoxContainer" parent="BottomPanel/BottomBar" unique_id=1793845698]
@@ -934,15 +948,18 @@ stretch_mode = 3
 unique_name_in_owner = true
 layout_mode = 2
 text = "0/5"
+label_settings = ExtResource("12_215e1")
 vertical_alignment = 1
 
 [node name="HintPanel" type="PanelContainer" parent="BottomPanel/BottomBar" unique_id=1417170118]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_xvd0g")
 
 [node name="HintLabel" type="Label" parent="BottomPanel/BottomBar/HintPanel" unique_id=1372815415]
 unique_name_in_owner = true
 layout_mode = 2
+label_settings = ExtResource("13_7sc4i")
 horizontal_alignment = 1
 vertical_alignment = 1
 
