@@ -39,7 +39,7 @@ func game_over() -> void:
 # Reduces health by the given damage
 func take_damage(damage: int) -> void:
 	current_health -= damage
-	health_label.text = "Health: " + str(current_health)
+	health_label.text = str(current_health)
 	update_stage()
 	flash()
 	if current_health <= 0:

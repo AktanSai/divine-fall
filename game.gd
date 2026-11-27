@@ -38,6 +38,8 @@ var towers_placed: int = 0
 @onready var end_screen: NinePatchRect = $EndScreen
 # End label found once
 @onready var end_label: Label = $EndScreen/EndContent/EndLabel
+# Tower label found once
+@onready var tower_label: Label = %TowerLabel
 
 # Returns true if a tower can be placed on the cell
 func can_build(cell: Vector2i) -> bool:
@@ -67,8 +69,8 @@ func show_hint(hint: String) -> void:
 	hint_label.text = hint
 
 # Shows how many towers are placed this round
-func show_build_hint() -> void:
-	show_hint("Place tower " + str(towers_placed) + "/" + str(TOWERS_PER_ROUND))
+func update_tower_label() -> void:
+	tower_label.text = str(towers_placed) + "/" + str(TOWERS_PER_ROUND)
 
 # Checks if the wave is over: wins on the last wave, otherwise starts building
 func check_wave_end() -> void:
@@ -97,6 +99,7 @@ func keep_tower(chosen: Node2D) -> void:
 			tower.queue_free()
 	towers_current_round.clear()
 	towers_placed = 0
+	update_tower_label()
 	is_choose_time = false
 	show_hint("Defend the heart!")
 	$SpawnTimer.start()
@@ -106,8 +109,9 @@ func start_build_phase() -> void:
 	current_wave += 1
 	enemies_spawned = 0
 	update_wave_label()
-	show_build_hint()
+	update_tower_label()
 	is_build_time = true
+	hint_label.text = "Place your towers"
 
 # Spawns a new enemy at the start of the path
 func _on_spawn_timer_timeout() -> void:
@@ -133,7 +137,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var new_tower = GOD_SCENES.pick_random().instantiate()
 		new_tower.position = cell_position
 		towers_placed += 1
-		show_build_hint()
+		update_tower_label()
 		if towers_placed == TOWERS_PER_ROUND:
 			is_build_time = false
 			is_choose_time = true
@@ -155,7 +159,8 @@ func _process(_delta: float) -> void:
 # Shows the starting wave when the game starts
 func _ready() -> void:
 	update_wave_label()
-	show_build_hint()
+	update_tower_label()
+	hint_label.text = "Place your towers"
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
