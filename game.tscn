@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://don6hn8oavpv2" path="res://sprites/cell_cursor.png" id="11_mfdv2"]
 [ext_resource type="LabelSettings" uid="uid://753j3dahy43u" path="res://ui/hud_label.tres" id="12_215e1"]
 [ext_resource type="LabelSettings" uid="uid://vtu05b7hw76e" path="res://ui/hint_label.tres" id="13_7sc4i"]
+[ext_resource type="PackedScene" uid="uid://clx8yx85t8j35" path="res://effect/thunder_effect.tscn" id="15_7sc4i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
 texture = ExtResource("3_vef74")
@@ -967,6 +968,8 @@ vertical_alignment = 1
 modulate = Color(1, 1, 1, 0.7058824)
 texture = ExtResource("11_mfdv2")
 hframes = 2
+
+[node name="ThunderEffect" parent="." unique_id=1175042584 instance=ExtResource("15_7sc4i")]
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="EndScreen/EndContent/RestartButton" to="." method="_on_restart_button_pressed"]

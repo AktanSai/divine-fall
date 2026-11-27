@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://clx8yx85t8j35"]
+
+[ext_resource type="Texture2D" uid="uid://dlmbj5u5ypeml" path="res://sprites/thunder_sprite.png" id="1_b7b0s"]
+[ext_resource type="Script" uid="uid://cewmr3xnaqbol" path="res://effect/thunder_effect.gd" id="2_ll0hw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0lrl"]
+atlas = ExtResource("1_b7b0s")
+region = Rect2(0, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmcwr"]
+atlas = ExtResource("1_b7b0s")
+region = Rect2(32, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xx174"]
+atlas = ExtResource("1_b7b0s")
+region = Rect2(64, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4v5i"]
+atlas = ExtResource("1_b7b0s")
+region = Rect2(96, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nt8ns"]
+atlas = ExtResource("1_b7b0s")
+region = Rect2(128, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jaqf"]
+atlas = ExtResource("1_b7b0s")
+region = Rect2(160, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dm13g"]
+atlas = ExtResource("1_b7b0s")
+region = Rect2(192, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wmh5"]
+atlas = ExtResource("1_b7b0s")
+region = Rect2(224, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11rup"]
+atlas = ExtResource("1_b7b0s")
+region = Rect2(256, 0, 32, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mvnwv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0lrl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmcwr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xx174")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4v5i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nt8ns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jaqf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dm13g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wmh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11rup")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="ThunderEffect" type="AnimatedSprite2D" unique_id=1175042584]
+sprite_frames = SubResource("SpriteFrames_mvnwv")
+autoplay = "default"
+frame_progress = 0.36172625
+offset = Vector2(0, -32)
+script = ExtResource("2_ll0hw")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
