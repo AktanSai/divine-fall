@@ -99,7 +99,7 @@ func check_wave_end() -> void:
 func update_wave_label() -> void:
 	wave_label.text = str(current_wave) + "/" + str(max_waves)
 
-# Finds which tower of this round player clicked
+# Keeps the clicked tower if it was placed this round
 func choose_tower(tower: Node2D) -> void:
 	if not is_choose_time:
 		return
