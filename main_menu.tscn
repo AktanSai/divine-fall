@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://cj5sqonhmsaqc" path="res://sprites/menu/menu_bg.png" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://v4igp8wfspx1" path="res://main_menu.gd" id="1_j5v2v"]
 [ext_resource type="Texture2D" uid="uid://k6m10yqradfr" path="res://sprites/menu/title.png" id="2_glbon"]
-[ext_resource type="LabelSettings" uid="uid://vtu05b7hw76e" path="res://ui/hint_label.tres" id="3_nlkkf"]
 [ext_resource type="Texture2D" uid="uid://cwuinnmf3h1yc" path="res://sprites/menu/emblem.png" id="4_qe12f"]
 [ext_resource type="Texture2D" uid="uid://c6q6tjiw4a7yl" path="res://sprites/menu/button_play_normal.png" id="5_0k4wn"]
 [ext_resource type="LabelSettings" uid="uid://753j3dahy43u" path="res://ui/hud_label.tres" id="5_8qtwp"]
@@ -40,32 +39,32 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 21
 alignment = 1
-
-[node name="Title" type="TextureRect" parent="MenuBox" unique_id=1815988462]
-layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("2_glbon")
-
-[node name="Subtitle" type="Label" parent="MenuBox" unique_id=2039517851]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "The towers of the gods guard Yggdrasil"
-label_settings = ExtResource("3_nlkkf")
 
 [node name="Emblem" type="TextureRect" parent="MenuBox" unique_id=1842841244]
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("4_qe12f")
 
-[node name="PlayButton" type="TextureButton" parent="MenuBox" unique_id=1418297327]
+[node name="Title" type="TextureRect" parent="MenuBox" unique_id=1815988462]
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_glbon")
+
+[node name="ButtonsBox" type="HBoxContainer" parent="MenuBox" unique_id=1717064919]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="PlayButton" type="TextureButton" parent="MenuBox/ButtonsBox" unique_id=1418297327]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("5_0k4wn")
 texture_pressed = ExtResource("6_j5v2v")
 texture_hover = ExtResource("7_iotk1")
 
-[node name="QuitButton" type="TextureButton" parent="MenuBox" unique_id=2095950610]
+[node name="QuitButton" type="TextureButton" parent="MenuBox/ButtonsBox" unique_id=2095950610]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("8_w44g7")
@@ -86,5 +85,5 @@ grow_vertical = 0
 text = "v0.1"
 label_settings = ExtResource("5_8qtwp")
 
-[connection signal="pressed" from="MenuBox/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="MenuBox/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MenuBox/ButtonsBox/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MenuBox/ButtonsBox/QuitButton" to="." method="_on_quit_button_pressed"]
