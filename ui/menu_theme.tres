@@ -4,6 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://cp4ncyykvu7bw" path="res://sprites/ui/buttons/btn_default_hover.png" id="2_fvhrp"]
 [ext_resource type="Texture2D" uid="uid://n3esmf6wpkt3" path="res://sprites/ui/buttons/btn_default_normal.png" id="3_il8ly"]
 [ext_resource type="Texture2D" uid="uid://crtfv8h6uitxr" path="res://sprites/ui/buttons/btn_default_pressed.png" id="4_ww0eg"]
+[ext_resource type="Texture2D" uid="uid://b7wswx37ckdea" path="res://sprites/ui/buttons/btn_danger_disabled.png" id="5_l0kx3"]
+[ext_resource type="Texture2D" uid="uid://ev406xx2nhhx" path="res://sprites/ui/buttons/btn_danger_hover.png" id="6_bpldr"]
+[ext_resource type="Texture2D" uid="uid://dcsp4lqjlinhx" path="res://sprites/ui/buttons/btn_danger_normal.png" id="7_8mxcc"]
+[ext_resource type="Texture2D" uid="uid://dhp7a4wwa33d7" path="res://sprites/ui/buttons/btn_danger_pressed.png" id="8_itd5v"]
+[ext_resource type="Texture2D" uid="uid://dhm6y4oavyubp" path="res://sprites/ui/buttons/btn_primary_disabled.png" id="9_y7e74"]
+[ext_resource type="Texture2D" uid="uid://chg4cgx8ld4kr" path="res://sprites/ui/buttons/btn_primary_hover.png" id="10_x7j6l"]
+[ext_resource type="Texture2D" uid="uid://bb7bj4fk1bfj6" path="res://sprites/ui/buttons/btn_primary_normal.png" id="11_nlh7h"]
+[ext_resource type="Texture2D" uid="uid://bsmqjq00rxrit" path="res://sprites/ui/buttons/btn_primary_pressed.png" id="12_x23km"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2u3a4"]
 texture = ExtResource("1_w5svx")
@@ -35,9 +43,75 @@ texture_margin_top = 9.0
 texture_margin_right = 9.0
 texture_margin_bottom = 9.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s1fef"]
+texture = ExtResource("5_l0kx3")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qsuaf"]
+texture = ExtResource("6_bpldr")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wb4oo"]
+texture = ExtResource("7_8mxcc")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bowr3"]
+texture = ExtResource("8_itd5v")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xkrm3"]
+texture = ExtResource("9_y7e74")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e2xre"]
+texture = ExtResource("10_x7j6l")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r0wax"]
+texture = ExtResource("11_nlh7h")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bn32g"]
+texture = ExtResource("12_x23km")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+
 [resource]
 Button/styles/disabled = SubResource("StyleBoxTexture_2u3a4")
 Button/styles/focus = SubResource("StyleBoxEmpty_3ibhb")
 Button/styles/hover = SubResource("StyleBoxTexture_5jqlv")
 Button/styles/normal = SubResource("StyleBoxTexture_hhg6o")
 Button/styles/pressed = SubResource("StyleBoxTexture_eg63n")
+DangerButton/base_type = &"Button"
+DangerButton/styles/disabled = SubResource("StyleBoxTexture_s1fef")
+DangerButton/styles/hover = SubResource("StyleBoxTexture_qsuaf")
+DangerButton/styles/normal = SubResource("StyleBoxTexture_wb4oo")
+DangerButton/styles/pressed = SubResource("StyleBoxTexture_bowr3")
+PrimaryButton/base_type = &"Button"
+PrimaryButton/styles/disabled = SubResource("StyleBoxTexture_xkrm3")
+PrimaryButton/styles/hover = SubResource("StyleBoxTexture_e2xre")
+PrimaryButton/styles/normal = SubResource("StyleBoxTexture_r0wax")
+PrimaryButton/styles/pressed = SubResource("StyleBoxTexture_bn32g")
