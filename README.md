@@ -5,7 +5,7 @@ A tower defense game with Norse gods. Monsters march toward Yggdrasil, the World
 ![Gameplay](screenshots/gameplay.png)
 
 ## Play
-Coming soon on itch.io (early build).
+**[Play in browser on itch.io](https://akikidsu.itch.io/divine-fall)** (early build)
 
 ## How to play
 - **Left click** on grass to place a tower — each tower is a random god
