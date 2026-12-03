@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://br120i0kb2k07" path="res://sprites/pixelcrawler/Props/Rocks.png" id="4_j5wjh"]
 [ext_resource type="Texture2D" uid="uid://bmy2tid2sk81p" path="res://sprites/pixelcrawler/Props/Vegetation.png" id="5_eow3j"]
 [ext_resource type="Texture2D" uid="uid://dhbonwu7yfue6" path="res://sprites/yggdrasil_stages.png" id="8_vef74"]
+[ext_resource type="Theme" uid="uid://b6lspa3i71dbs" path="res://ui/menu_theme.tres" id="10_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://b0rdf7ncito4w" path="res://sprites/ui_panel.png" id="10_hve3p"]
 [ext_resource type="Texture2D" uid="uid://eohytjmsie1j" path="res://sprites/ui_icons.png" id="11_iotsf"]
 [ext_resource type="Texture2D" uid="uid://don6hn8oavpv2" path="res://sprites/cell_cursor.png" id="11_mfdv2"]
@@ -852,10 +853,12 @@ wait_time = 1.5
 process_mode = 3
 visible = false
 z_index = 1
-offset_left = 240.0
-offset_top = 160.0
-offset_right = 400.0
-offset_bottom = 240.0
+anchors_preset = -1
+offset_left = 220.0
+offset_top = 115.0
+offset_right = 420.0
+offset_bottom = 245.0
+theme = ExtResource("10_7sc4i")
 texture = ExtResource("10_hve3p")
 patch_margin_left = 4
 patch_margin_top = 4
@@ -879,10 +882,16 @@ alignment = 1
 
 [node name="EndLabel" type="Label" parent="EndScreen/EndContent" unique_id=1521388467]
 layout_mode = 2
+horizontal_alignment = 1
 
 [node name="RestartButton" type="Button" parent="EndScreen/EndContent" unique_id=8808567]
 layout_mode = 2
+theme_type_variation = &"PrimaryButton"
 text = "Restart"
+
+[node name="MainMenuButton" type="Button" parent="EndScreen/EndContent" unique_id=1961170996]
+layout_mode = 2
+text = "Main Menu"
 
 [node name="BottomPanel" type="NinePatchRect" parent="." unique_id=1227951919]
 offset_top = 304.0
@@ -970,3 +979,4 @@ hframes = 2
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="EndScreen/EndContent/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="EndScreen/EndContent/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
