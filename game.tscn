@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://b0rdf7ncito4w" path="res://sprites/ui_panel.png" id="10_hve3p"]
 [ext_resource type="Texture2D" uid="uid://eohytjmsie1j" path="res://sprites/ui_icons.png" id="11_iotsf"]
 [ext_resource type="Texture2D" uid="uid://don6hn8oavpv2" path="res://sprites/cell_cursor.png" id="11_mfdv2"]
+[ext_resource type="Script" uid="uid://b6wbaltlnge24" path="res://pause_screen.gd" id="12_80cx4"]
 [ext_resource type="LabelSettings" uid="uid://753j3dahy43u" path="res://ui/hud_label.tres" id="12_215e1"]
 [ext_resource type="LabelSettings" uid="uid://vtu05b7hw76e" path="res://ui/hint_label.tres" id="13_7sc4i"]
 
@@ -849,6 +850,60 @@ curve = SubResource("Curve2D_e2o6t")
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1889654256]
 wait_time = 1.5
 
+[node name="PauseScreen" type="NinePatchRect" parent="." unique_id=1886998660]
+process_mode = 3
+visible = false
+z_index = 1
+offset_left = 220.0
+offset_top = 95.0
+offset_right = 420.0
+offset_bottom = 265.0
+theme = ExtResource("10_7sc4i")
+texture = ExtResource("10_hve3p")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+script = ExtResource("12_80cx4")
+
+[node name="PauseContent" type="VBoxContainer" parent="PauseScreen" unique_id=876320198]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="PauseScreen/PauseContent" unique_id=427026949]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseScreen/PauseContent" unique_id=140812143]
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="PauseScreen/PauseContent" unique_id=1438381640]
+layout_mode = 2
+text = "Restart"
+
+[node name="MainMenuButton" type="Button" parent="PauseScreen/PauseContent" unique_id=1579948805]
+layout_mode = 2
+theme_type_variation = &"DangerButton"
+text = "Main Menu"
+
+[node name="PauseHint" type="Label" parent="PauseScreen/PauseContent" unique_id=2050138347]
+layout_mode = 2
+text = "Esc - resume"
+label_settings = ExtResource("13_7sc4i")
+horizontal_alignment = 1
+
 [node name="EndScreen" type="NinePatchRect" parent="." unique_id=1050904443]
 process_mode = 3
 visible = false
@@ -978,5 +1033,8 @@ texture = ExtResource("11_mfdv2")
 hframes = 2
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="pressed" from="PauseScreen/PauseContent/ResumeButton" to="PauseScreen" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseScreen/PauseContent/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="PauseScreen/PauseContent/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="EndScreen/EndContent/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="EndScreen/EndContent/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
