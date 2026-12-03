@@ -4,7 +4,7 @@ extends Sprite2D
 const MAX_HEALTH: int = 100
 
 # Health values at which the tree changes to the next stage
-@export var stages_thresholds: Array[int] = [75, 50, 25, 0]
+@export var stage_thresholds: Array[int] = [75, 50, 25, 0]
 # Color the heart flashes when it takes damage
 @export var flash_color: Color = Color(1, 0.4, 0.4)
 # Duration of the flash
@@ -27,7 +27,7 @@ func flash() -> void:
 # Updates the tree frame to match current health
 func update_stage() -> void:
 	var stage: int = 0
-	for threshold in stages_thresholds:
+	for threshold in stage_thresholds:
 		if threshold >= current_health:
 			stage += 1
 	frame = stage
