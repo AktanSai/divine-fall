@@ -65,6 +65,7 @@ texture_pressed = ExtResource("6_j5v2v")
 texture_hover = ExtResource("7_iotk1")
 
 [node name="QuitButton" type="TextureButton" parent="MenuBox/ButtonsBox" unique_id=2095950610]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("8_w44g7")
