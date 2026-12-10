@@ -136,6 +136,7 @@ func keep_tower(chosen: Node2D) -> void:
 	is_choose_time = false
 	show_hint("Defend the heart!")
 	wave_enemy_scene = get_available_enemies().pick_random()
+	build_enemy_path()
 	$SpawnTimer.start()
 
 # Moves to the next round and lets the player build
@@ -176,6 +177,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			show_hint("Choose a tower to keep")
 		add_child(new_tower)
 		busy_cells.append(cell_position)
+		astar.set_point_solid(cell, true)
 		towers_current_round.append(new_tower)
 		# Stop this click from also choosing the new tower
 		get_viewport().set_input_as_handled()
