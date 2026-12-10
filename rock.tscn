@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d2037kgw5ba5o"]
+
+[ext_resource type="Texture2D" uid="uid://br120i0kb2k07" path="res://sprites/pixelcrawler/Props/Rocks.png" id="1_o0qsl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1fef"]
+atlas = ExtResource("1_o0qsl")
+region = Rect2(176, 16, 16, 16)
+
+[node name="Rock" type="Sprite2D" unique_id=169285975 groups=["rocks"]]
+texture = SubResource("AtlasTexture_s1fef")
