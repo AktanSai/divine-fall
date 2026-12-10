@@ -216,7 +216,7 @@ func _process(delta: float) -> void:
 		cell_cursor.frame = 1
 	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	$Camera.position += direction * camera_speed * delta
-	$Camera.position = $Camera.position.clamp(Vector2(0, 0), Vector2(1280, 752))
+	$Camera.position = $Camera.position.clamp(Vector2(0, 0), Vector2(320, 240))
 # Sets up the navigator and the HUD when the game starts
 func _ready() -> void:
 	astar.region = $Ground.get_used_rect()
