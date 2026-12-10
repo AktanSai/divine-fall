@@ -55,6 +55,12 @@ var towers_placed: int = 0
 # Tower label found once
 @onready var tower_label: Label = %TowerLabel
 
+# Darkens every second cell so the player can see the grid
+func draw_checker() -> void:
+	for cell in $Ground.get_used_cells():
+		if (cell.x + cell.y) % 2 == 0:
+			$Checker.set_cell(cell, 0, Vector2i(1, 10))
+
 # Returns true if enemies can still reach every checkpoint
 func is_path_open() -> bool:
 	for i in range(CHECKPOINTS.size() - 1):
@@ -226,6 +232,7 @@ func _ready() -> void:
 	update_tower_label()
 	update_wave_label()
 	show_hint("Place your towers")
+	draw_checker()
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
