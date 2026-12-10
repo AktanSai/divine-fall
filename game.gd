@@ -51,6 +51,12 @@ var towers_placed: int = 0
 # Tower label found once
 @onready var tower_label: Label = %TowerLabel
 
+# Redraws the enemy route line along the found path
+func build_enemy_path() -> void:
+	$EnemyPath.curve.clear_points()
+	for cell in get_full_path():
+		$EnemyPath.curve.add_point($Ground.to_global($Ground.map_to_local(cell)))
+
 # Returns the whole enemy route through all checkpoints, cell by cell
 func get_full_path() -> Array[Vector2i]:
 	var full_path: Array[Vector2i] = []
@@ -190,7 +196,7 @@ func _ready() -> void:
 	astar.region = $Ground.get_used_rect()
 	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	astar.update()
-	print(get_full_path())
+	build_enemy_path()
 	update_tower_label()
 	update_wave_label()
 	show_hint("Place your towers")
