@@ -51,6 +51,13 @@ var towers_placed: int = 0
 # Tower label found once
 @onready var tower_label: Label = %TowerLabel
 
+# Returns true if enemies can still reach every checkpoint
+func is_path_open() -> bool:
+	for i in range(CHECKPOINTS.size() - 1):
+		if astar.get_id_path(CHECKPOINTS[i], CHECKPOINTS[i + 1]).is_empty():
+			return false
+	return true
+
 # Redraws the enemy route line along the found path
 func build_enemy_path() -> void:
 	$EnemyPath.curve.clear_points()
@@ -76,6 +83,8 @@ func get_available_enemies() -> Array:
 
 # Returns true if a tower can be placed on the cell
 func can_build(cell: Vector2i) -> bool:
+	if cell in CHECKPOINTS:
+		return false
 	if $Ground.to_global($Ground.map_to_local(cell)) in busy_cells:
 		return false
 	var tile = $Grass.get_cell_tile_data(cell)
@@ -166,6 +175,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if not can_build(cell):
 			return
+		astar.set_point_solid(cell, true)
+		if not is_path_open():
+			astar.set_point_solid(cell, false)
+			return
 		var new_tower = GOD_SCENES.pick_random().instantiate()
 		new_tower.clicked.connect(choose_tower)
 		new_tower.position = cell_position
@@ -177,7 +190,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			show_hint("Choose a tower to keep")
 		add_child(new_tower)
 		busy_cells.append(cell_position)
-		astar.set_point_solid(cell, true)
 		towers_current_round.append(new_tower)
 		# Stop this click from also choosing the new tower
 		get_viewport().set_input_as_handled()
