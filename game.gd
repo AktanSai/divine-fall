@@ -47,9 +47,9 @@ var towers_placed: int = 0
 # Hint label found once
 @onready var hint_label: Label = %HintLabel
 # End screen found once
-@onready var end_screen: NinePatchRect = $EndScreen
+@onready var end_screen: NinePatchRect = %EndScreen
 # End label found once
-@onready var end_label: Label = $EndScreen/EndContent/EndLabel
+@onready var end_label: Label = $%EndLabel
 # Tower label found once
 @onready var tower_label: Label = %TowerLabel
 

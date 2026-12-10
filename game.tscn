@@ -850,61 +850,94 @@ curve = SubResource("Curve2D_e2o6t")
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1889654256]
 wait_time = 1.5
 
-[node name="PauseScreen" type="NinePatchRect" parent="." unique_id=1886998660]
-process_mode = 3
-visible = false
-z_index = 1
-offset_left = 220.0
-offset_top = 95.0
-offset_right = 420.0
-offset_bottom = 265.0
-theme = ExtResource("10_7sc4i")
+[node name="CellCursor" type="Sprite2D" parent="." unique_id=889599434]
+modulate = Color(1, 1, 1, 0.7058824)
+texture = ExtResource("11_mfdv2")
+hframes = 2
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2109666944]
+
+[node name="BottomPanel" type="NinePatchRect" parent="UI" unique_id=1227951919]
+offset_top = 304.0
+offset_right = 640.0
+offset_bottom = 360.0
 texture = ExtResource("10_hve3p")
 patch_margin_left = 4
 patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
-script = ExtResource("12_80cx4")
 
-[node name="PauseContent" type="VBoxContainer" parent="PauseScreen" unique_id=876320198]
+[node name="BottomBar" type="HBoxContainer" parent="UI/BottomPanel" unique_id=1283214433]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = 4.0
-offset_right = -4.0
-offset_bottom = -4.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
-alignment = 1
+theme_override_constants/separation = 24
 
-[node name="PauseTitle" type="Label" parent="PauseScreen/PauseContent" unique_id=427026949]
+[node name="HealthBox" type="HBoxContainer" parent="UI/BottomPanel/BottomBar" unique_id=1560793626]
 layout_mode = 2
-text = "Paused"
-horizontal_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="PauseScreen/PauseContent" unique_id=140812143]
+[node name="HealthIcon" type="TextureRect" parent="UI/BottomPanel/BottomBar/HealthBox" unique_id=1840903159]
 layout_mode = 2
-theme_type_variation = &"PrimaryButton"
-text = "Resume"
+texture = SubResource("AtlasTexture_s1fef")
+stretch_mode = 3
 
-[node name="RestartButton" type="Button" parent="PauseScreen/PauseContent" unique_id=1438381640]
+[node name="HealthLabel" type="Label" parent="UI/BottomPanel/BottomBar/HealthBox" unique_id=831956366]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Restart"
+text = "100"
+label_settings = ExtResource("12_215e1")
+vertical_alignment = 1
 
-[node name="MainMenuButton" type="Button" parent="PauseScreen/PauseContent" unique_id=1579948805]
+[node name="WaveBox" type="HBoxContainer" parent="UI/BottomPanel/BottomBar" unique_id=1135207961]
 layout_mode = 2
-theme_type_variation = &"DangerButton"
-text = "Main Menu"
 
-[node name="PauseHint" type="Label" parent="PauseScreen/PauseContent" unique_id=2050138347]
+[node name="WaveIcon" type="TextureRect" parent="UI/BottomPanel/BottomBar/WaveBox" unique_id=1094650393]
 layout_mode = 2
-text = "Esc - resume"
+texture = SubResource("AtlasTexture_khhxn")
+stretch_mode = 3
+
+[node name="WaveLabel" type="Label" parent="UI/BottomPanel/BottomBar/WaveBox" unique_id=310987817]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = ExtResource("12_215e1")
+vertical_alignment = 1
+
+[node name="TowerBox" type="HBoxContainer" parent="UI/BottomPanel/BottomBar" unique_id=1793845698]
+layout_mode = 2
+
+[node name="TowerIcon" type="TextureRect" parent="UI/BottomPanel/BottomBar/TowerBox" unique_id=2036741283]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qsuaf")
+stretch_mode = 3
+
+[node name="TowerLabel" type="Label" parent="UI/BottomPanel/BottomBar/TowerBox" unique_id=1513636764]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0/5"
+label_settings = ExtResource("12_215e1")
+vertical_alignment = 1
+
+[node name="HintPanel" type="PanelContainer" parent="UI/BottomPanel/BottomBar" unique_id=1417170118]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_xvd0g")
+
+[node name="HintLabel" type="Label" parent="UI/BottomPanel/BottomBar/HintPanel" unique_id=1372815415]
+unique_name_in_owner = true
+layout_mode = 2
 label_settings = ExtResource("13_7sc4i")
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="EndScreen" type="NinePatchRect" parent="." unique_id=1050904443]
+[node name="EndScreen" type="NinePatchRect" parent="UI" unique_id=1050904443]
+unique_name_in_owner = true
 process_mode = 3
 visible = false
 z_index = 1
@@ -920,7 +953,7 @@ patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
 
-[node name="EndContent" type="VBoxContainer" parent="EndScreen" unique_id=1089752665]
+[node name="EndContent" type="VBoxContainer" parent="UI/EndScreen" unique_id=1089752665]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -935,106 +968,77 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 alignment = 1
 
-[node name="EndLabel" type="Label" parent="EndScreen/EndContent" unique_id=1521388467]
+[node name="EndLabel" type="Label" parent="UI/EndScreen/EndContent" unique_id=1521388467]
+unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
 
-[node name="RestartButton" type="Button" parent="EndScreen/EndContent" unique_id=8808567]
+[node name="RestartButton" type="Button" parent="UI/EndScreen/EndContent" unique_id=8808567]
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 text = "Restart"
 
-[node name="MainMenuButton" type="Button" parent="EndScreen/EndContent" unique_id=1961170996]
+[node name="MainMenuButton" type="Button" parent="UI/EndScreen/EndContent" unique_id=1961170996]
 layout_mode = 2
 text = "Main Menu"
 
-[node name="BottomPanel" type="NinePatchRect" parent="." unique_id=1227951919]
-offset_top = 304.0
-offset_right = 640.0
-offset_bottom = 360.0
+[node name="PauseScreen" type="NinePatchRect" parent="UI" unique_id=1886998660]
+process_mode = 3
+visible = false
+z_index = 1
+offset_left = 220.0
+offset_top = 95.0
+offset_right = 420.0
+offset_bottom = 265.0
+theme = ExtResource("10_7sc4i")
 texture = ExtResource("10_hve3p")
 patch_margin_left = 4
 patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
+script = ExtResource("12_80cx4")
 
-[node name="BottomBar" type="HBoxContainer" parent="BottomPanel" unique_id=1283214433]
+[node name="PauseContent" type="VBoxContainer" parent="UI/PauseScreen" unique_id=876320198]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = -8.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 24
+alignment = 1
 
-[node name="HealthBox" type="HBoxContainer" parent="BottomPanel/BottomBar" unique_id=1560793626]
+[node name="PauseTitle" type="Label" parent="UI/PauseScreen/PauseContent" unique_id=427026949]
 layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
 
-[node name="HealthIcon" type="TextureRect" parent="BottomPanel/BottomBar/HealthBox" unique_id=1840903159]
+[node name="ResumeButton" type="Button" parent="UI/PauseScreen/PauseContent" unique_id=140812143]
 layout_mode = 2
-texture = SubResource("AtlasTexture_s1fef")
-stretch_mode = 3
+theme_type_variation = &"PrimaryButton"
+text = "Resume"
 
-[node name="HealthLabel" type="Label" parent="BottomPanel/BottomBar/HealthBox" unique_id=831956366]
-unique_name_in_owner = true
+[node name="RestartButton" type="Button" parent="UI/PauseScreen/PauseContent" unique_id=1438381640]
 layout_mode = 2
-text = "100"
-label_settings = ExtResource("12_215e1")
-vertical_alignment = 1
+text = "Restart"
 
-[node name="WaveBox" type="HBoxContainer" parent="BottomPanel/BottomBar" unique_id=1135207961]
+[node name="MainMenuButton" type="Button" parent="UI/PauseScreen/PauseContent" unique_id=1579948805]
 layout_mode = 2
+theme_type_variation = &"DangerButton"
+text = "Main Menu"
 
-[node name="WaveIcon" type="TextureRect" parent="BottomPanel/BottomBar/WaveBox" unique_id=1094650393]
+[node name="PauseHint" type="Label" parent="UI/PauseScreen/PauseContent" unique_id=2050138347]
 layout_mode = 2
-texture = SubResource("AtlasTexture_khhxn")
-stretch_mode = 3
-
-[node name="WaveLabel" type="Label" parent="BottomPanel/BottomBar/WaveBox" unique_id=310987817]
-unique_name_in_owner = true
-layout_mode = 2
-label_settings = ExtResource("12_215e1")
-vertical_alignment = 1
-
-[node name="TowerBox" type="HBoxContainer" parent="BottomPanel/BottomBar" unique_id=1793845698]
-layout_mode = 2
-
-[node name="TowerIcon" type="TextureRect" parent="BottomPanel/BottomBar/TowerBox" unique_id=2036741283]
-layout_mode = 2
-texture = SubResource("AtlasTexture_qsuaf")
-stretch_mode = 3
-
-[node name="TowerLabel" type="Label" parent="BottomPanel/BottomBar/TowerBox" unique_id=1513636764]
-unique_name_in_owner = true
-layout_mode = 2
-text = "0/5"
-label_settings = ExtResource("12_215e1")
-vertical_alignment = 1
-
-[node name="HintPanel" type="PanelContainer" parent="BottomPanel/BottomBar" unique_id=1417170118]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_xvd0g")
-
-[node name="HintLabel" type="Label" parent="BottomPanel/BottomBar/HintPanel" unique_id=1372815415]
-unique_name_in_owner = true
-layout_mode = 2
+text = "Esc - resume"
 label_settings = ExtResource("13_7sc4i")
 horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="CellCursor" type="Sprite2D" parent="." unique_id=889599434]
-modulate = Color(1, 1, 1, 0.7058824)
-texture = ExtResource("11_mfdv2")
-hframes = 2
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
-[connection signal="pressed" from="PauseScreen/PauseContent/ResumeButton" to="PauseScreen" method="_on_resume_button_pressed"]
-[connection signal="pressed" from="PauseScreen/PauseContent/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="PauseScreen/PauseContent/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
-[connection signal="pressed" from="EndScreen/EndContent/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="EndScreen/EndContent/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="UI/EndScreen/EndContent/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="UI/EndScreen/EndContent/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="UI/PauseScreen/PauseContent/ResumeButton" to="UI/PauseScreen" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="UI/PauseScreen/PauseContent/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="UI/PauseScreen/PauseContent/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
