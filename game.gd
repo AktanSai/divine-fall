@@ -143,6 +143,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		var cell_position = get_mouse_cell_position()
 		var cell = get_mouse_cell()
+		print(get_mouse_cell())
 		if not is_build_time:
 			return
 		if not can_build(cell):
@@ -161,6 +162,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		towers_current_round.append(new_tower)
 		# Stop this click from also choosing the new tower
 		get_viewport().set_input_as_handled()
+
 
 # Checks every frame if the wave is over
 func _process(_delta: float) -> void:
