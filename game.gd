@@ -8,7 +8,7 @@ const GOD_SCENES: Array = [preload("res://gods/loki.tscn"), preload("res://gods/
 const TOWERS_PER_ROUND: int = 5
 # Cells enemies pass in order: entrance, five checkpoints, heart
 const CHECKPOINTS: Array[Vector2i] = [Vector2i(3, 1), Vector2i(3, 10), Vector2i(38, 10), Vector2i(38, 2), Vector2i(20, 2), Vector2i(20, 18), Vector2i(39, 19)]
-
+# Rock left in place of every tower the player didn't keep
 const ROCK_SCENE: PackedScene = preload("res://rock.tscn")
 # Number of enemies in one wave
 @export var enemies_per_wave: int = 5
@@ -189,6 +189,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		new_tower.position = cell_position
 		towers_placed += 1
 		update_tower_label()
+		for rock in get_tree().get_nodes_in_group("rocks"):
+			if rock.position == new_tower.position:
+				rock.queue_free()
 		if towers_placed == TOWERS_PER_ROUND:
 			is_build_time = false
 			is_choose_time = true
