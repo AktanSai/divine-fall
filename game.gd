@@ -8,6 +8,10 @@ const GOD_SCENES: Array = [preload("res://gods/loki.tscn"), preload("res://gods/
 const TOWERS_PER_ROUND: int = 5
 # Cells enemies pass in order: entrance, five checkpoints, heart
 const CHECKPOINTS: Array[Vector2i] = [Vector2i(5, 4), Vector2i(5, 20), Vector2i(36, 20), Vector2i(36, 5), Vector2i(20, 5), Vector2i(20, 36), Vector2i(36, 36)]
+# Cells where towers can be built and enemies can walk
+const PLAY_AREA: Rect2i = Rect2i(1, 1, 40, 40)
+# Whole world in pixels, playfield plus the forest border; the camera stays inside it
+const MAP_RECT: Rect2 = Rect2(-192, -64, 1024, 768)
 # Rock left in place of every tower the player didn't keep
 const ROCK_SCENE: PackedScene = preload("res://rock.tscn")
 # Number of enemies in one wave
@@ -30,7 +34,7 @@ const ROCK_SCENE: PackedScene = preload("res://rock.tscn")
 @export var zoom_speed: float = 8.0
 
 # Zoom the camera is sliding to, changed by the mouse wheel
-var camera_zoom = 1
+var camera_zoom: int = 1
 # Finds the shortest path between cells
 var astar: AStarGrid2D = AStarGrid2D.new()
 # Enemy type in current wave
@@ -66,7 +70,7 @@ var towers_placed: int = 0
 # Darkens every second cell so the player can see the grid
 func draw_checker() -> void:
 	for cell in $Ground.get_used_cells():
-		if (cell.x + cell.y) % 2 == 0:
+		if PLAY_AREA.has_point(cell) and (cell.x + cell.y) % 2 == 0:
 			$Checker.set_cell(cell, 0, Vector2i(1, 10))
 
 # Returns true if enemies can still reach every checkpoint
@@ -101,6 +105,8 @@ func get_available_enemies() -> Array:
 
 # Returns true if a tower can be placed on the cell
 func can_build(cell: Vector2i) -> bool:
+	if not PLAY_AREA.has_point(cell):
+		return false
 	if cell in CHECKPOINTS:
 		return false
 	if $Ground.to_global($Ground.map_to_local(cell)) in busy_cells:
@@ -245,12 +251,12 @@ func _process(delta: float) -> void:
 	$Camera.position = mouse_world - mouse_screen / $Camera.zoom
 	# Keep the camera inside the map, with the bottom row above the panel
 	var view_size = get_viewport_rect().size / $Camera.zoom
-	var map_size = Vector2(640, 640 + 58 / $Camera.zoom.y)
-	$Camera.position = $Camera.position.clamp(Vector2(0, 0), map_size - view_size) 
-	
+	var map_end = MAP_RECT.end + Vector2(0, 56 / $Camera.zoom.y)
+	$Camera.position = $Camera.position.clamp(MAP_RECT.position, map_end - view_size)
 # Sets up the navigator and the HUD when the game starts
 func _ready() -> void:
-	astar.region = $Ground.get_used_rect()
+	$Camera.position = MAP_RECT.get_center() - get_viewport_rect().size / $Camera.zoom / 2
+	astar.region = PLAY_AREA
 	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	astar.update()
 	build_enemy_path()
