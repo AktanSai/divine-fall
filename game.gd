@@ -20,6 +20,8 @@ const ROCK_SCENE: PackedScene = preload("res://rock.tscn")
 @export var rogue_start_wave: int = 2
 # First wave where orc warrior can appear
 @export var orc_start_wave: int = 4
+# How fast the camera moves, in pixels per second
+@export var camera_speed: int = 300
 
 # Finds the shortest path between cells
 var astar: AStarGrid2D = AStarGrid2D.new()
@@ -49,7 +51,7 @@ var towers_placed: int = 0
 # End screen found once
 @onready var end_screen: NinePatchRect = %EndScreen
 # End label found once
-@onready var end_label: Label = $%EndLabel
+@onready var end_label: Label = %EndLabel
 # Tower label found once
 @onready var tower_label: Label = %TowerLabel
 
@@ -203,8 +205,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-# Checks every frame if the wave is over
-func _process(_delta: float) -> void:
+# Every frame: checks the wave end, updates the cell cursor and moves the camera
+func _process(delta: float) -> void:
 	check_wave_end()
 	cell_cursor.position = get_mouse_cell_position()
 	cell_cursor.visible = is_build_time
@@ -212,7 +214,9 @@ func _process(_delta: float) -> void:
 		cell_cursor.frame = 0
 	else:
 		cell_cursor.frame = 1
-
+	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	$Camera.position += direction * camera_speed * delta
+	$Camera.position = $Camera.position.clamp(Vector2(0, 0), Vector2(1280, 752))
 # Sets up the navigator and the HUD when the game starts
 func _ready() -> void:
 	astar.region = $Ground.get_used_rect()

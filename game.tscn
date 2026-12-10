@@ -1036,6 +1036,13 @@ text = "Esc - resume"
 label_settings = ExtResource("13_7sc4i")
 horizontal_alignment = 1
 
+[node name="Camera" type="Camera2D" parent="." unique_id=1650591103]
+anchor_mode = 0
+limit_left = 0
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1128
+
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="UI/EndScreen/EndContent/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="UI/EndScreen/EndContent/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
