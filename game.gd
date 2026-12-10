@@ -6,6 +6,8 @@ const ENEMY_SCENES: Array = [preload("res://enemy.tscn"), preload("res://enemies
 const GOD_SCENES: Array = [preload("res://gods/loki.tscn"), preload("res://gods/skadi.tscn"), preload("res://gods/thor.tscn")]
 # How many towers the player places each round
 const TOWERS_PER_ROUND: int = 5
+# Cells enemies pass in order: entrance, five checkpoints, heart
+const CHECKPOINTS: Array[Vector2i] = [Vector2i(3, 1), Vector2i(3, 10), Vector2i(38, 10), Vector2i(38, 2), Vector2i(20, 2), Vector2i(20, 18), Vector2i(39, 19)]
 # Number of enemies in one wave
 @export var enemies_per_wave: int = 5
 # Extra enemy health added each wave
@@ -17,6 +19,8 @@ const TOWERS_PER_ROUND: int = 5
 # First wave where orc warrior can appear
 @export var orc_start_wave: int = 4
 
+# Finds the shortest path between cells
+var astar: AStarGrid2D = AStarGrid2D.new()
 # Enemy type in current wave
 var wave_enemy_scene: PackedScene
 # How many enemies have been spawned in this wave
@@ -47,6 +51,14 @@ var towers_placed: int = 0
 # Tower label found once
 @onready var tower_label: Label = %TowerLabel
 
+# Returns the whole enemy route through all checkpoints, cell by cell
+func get_full_path() -> Array[Vector2i]:
+	var full_path: Array[Vector2i] = []
+	for i in range(CHECKPOINTS.size() - 1):
+		var part = astar.get_id_path(CHECKPOINTS[i], CHECKPOINTS[i + 1])
+		full_path.append_array(part)
+	return full_path
+	
 # Returns enemy scenes allowed in the current wave
 func get_available_enemies() -> Array:
 	var available = [ENEMY_SCENES[0]]
@@ -143,7 +155,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		var cell_position = get_mouse_cell_position()
 		var cell = get_mouse_cell()
-		print(get_mouse_cell())
 		if not is_build_time:
 			return
 		if not can_build(cell):
@@ -174,10 +185,14 @@ func _process(_delta: float) -> void:
 	else:
 		cell_cursor.frame = 1
 
-# Shows the starting wave when the game starts
+# Sets up the navigator and the HUD when the game starts
 func _ready() -> void:
-	update_wave_label()
+	astar.region = $Ground.get_used_rect()
+	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	astar.update()
+	print(get_full_path())
 	update_tower_label()
+	update_wave_label()
 	show_hint("Place your towers")
 
 func _on_restart_button_pressed() -> void:
