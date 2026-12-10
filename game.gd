@@ -22,7 +22,15 @@ const ROCK_SCENE: PackedScene = preload("res://rock.tscn")
 @export var orc_start_wave: int = 4
 # How fast the camera moves, in pixels per second
 @export var camera_speed: int = 300
+# Farthest camera zoom (whole map width on screen)
+@export var min_zoom: int = 1
+# Closest camera zoom
+@export var max_zoom: int = 3
+# How fast the camera slides to the new zoom
+@export var zoom_speed: float = 8.0
 
+# Zoom the camera is sliding to, changed by the mouse wheel
+var camera_zoom = 1
 # Finds the shortest path between cells
 var astar: AStarGrid2D = AStarGrid2D.new()
 # Enemy type in current wave
@@ -181,6 +189,13 @@ func _on_spawn_timer_timeout() -> void:
 
 # Places a tower on the clicked cell
 func _unhandled_input(event: InputEvent) -> void:
+	# Mouse wheel changes the camera zoom
+	if event is InputEventMouseButton and event.is_pressed():
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			camera_zoom += 1
+		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			camera_zoom -= 1
+		camera_zoom = clamp(camera_zoom, min_zoom, max_zoom)
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		var cell_position = get_mouse_cell_position()
 		var cell = get_mouse_cell()
@@ -222,7 +237,17 @@ func _process(delta: float) -> void:
 		cell_cursor.frame = 1
 	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	$Camera.position += direction * camera_speed * delta
-	$Camera.position = $Camera.position.clamp(Vector2(0, 0), Vector2(320, 488))
+	# Zoom toward the cursor: keep the same map point under the mouse
+	var mouse_screen = get_viewport().get_mouse_position()
+	var mouse_world = $Camera.position + mouse_screen / $Camera.zoom
+	var target = Vector2(camera_zoom, camera_zoom)
+	$Camera.zoom = $Camera.zoom.lerp(target, zoom_speed * delta)
+	$Camera.position = mouse_world - mouse_screen / $Camera.zoom
+	# Keep the camera inside the map, with the bottom row above the panel
+	var view_size = get_viewport_rect().size / $Camera.zoom
+	var map_size = Vector2(640, 640 + 58 / $Camera.zoom.y)
+	$Camera.position = $Camera.position.clamp(Vector2(0, 0), map_size - view_size) 
+	
 # Sets up the navigator and the HUD when the game starts
 func _ready() -> void:
 	astar.region = $Ground.get_used_rect()
