@@ -8,6 +8,8 @@ const GOD_SCENES: Array = [preload("res://gods/loki.tscn"), preload("res://gods/
 const TOWERS_PER_ROUND: int = 5
 # Cells enemies pass in order: entrance, five checkpoints, heart
 const CHECKPOINTS: Array[Vector2i] = [Vector2i(3, 1), Vector2i(3, 10), Vector2i(38, 10), Vector2i(38, 2), Vector2i(20, 2), Vector2i(20, 18), Vector2i(39, 19)]
+
+const ROCK_SCENE: PackedScene = preload("res://rock.tscn")
 # Number of enemies in one wave
 @export var enemies_per_wave: int = 5
 # Extra enemy health added each wave
@@ -137,6 +139,9 @@ func choose_tower(tower: Node2D) -> void:
 func keep_tower(chosen: Node2D) -> void:
 	for tower in towers_current_round:
 		if tower != chosen:
+			var rock = ROCK_SCENE.instantiate()
+			rock.position = tower.position
+			add_child(rock)
 			busy_cells.erase(tower.position)
 			tower.queue_free()
 	towers_current_round.clear()
