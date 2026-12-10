@@ -7,7 +7,7 @@ const GOD_SCENES: Array = [preload("res://gods/loki.tscn"), preload("res://gods/
 # How many towers the player places each round
 const TOWERS_PER_ROUND: int = 5
 # Cells enemies pass in order: entrance, five checkpoints, heart
-const CHECKPOINTS: Array[Vector2i] = [Vector2i(3, 1), Vector2i(3, 10), Vector2i(38, 10), Vector2i(38, 2), Vector2i(20, 2), Vector2i(20, 18), Vector2i(39, 19)]
+const CHECKPOINTS: Array[Vector2i] = [Vector2i(5, 4), Vector2i(5, 20), Vector2i(36, 20), Vector2i(36, 5), Vector2i(20, 5), Vector2i(20, 36), Vector2i(36, 36)]
 # Rock left in place of every tower the player didn't keep
 const ROCK_SCENE: PackedScene = preload("res://rock.tscn")
 # Number of enemies in one wave
@@ -216,7 +216,7 @@ func _process(delta: float) -> void:
 		cell_cursor.frame = 1
 	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	$Camera.position += direction * camera_speed * delta
-	$Camera.position = $Camera.position.clamp(Vector2(0, 0), Vector2(320, 240))
+	$Camera.position = $Camera.position.clamp(Vector2(0, 0), Vector2(320, 488))
 # Sets up the navigator and the HUD when the game starts
 func _ready() -> void:
 	astar.region = $Ground.get_used_rect()
