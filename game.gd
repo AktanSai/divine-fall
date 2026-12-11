@@ -51,6 +51,10 @@ var towers_current_round: Array = []
 var current_wave: int = 1
 # True while the player is placing towers
 var is_build_time: bool = true
+# True while the hero is on his way to build a tower
+var has_build_order: bool = false
+# Cell the hero is going to build on
+var build_cell: Vector2i
 # True while the player is choosing a tower
 var is_choose_time: bool = false
 # How many tower were placed this round
@@ -239,7 +243,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not is_path_open():
 			astar.set_point_solid(cell, false)
 			return
-		place_tower(cell)
+		build_cell = cell
+		has_build_order = true
+		hero.path.clear()
+		hero.path.append($Ground.to_global($Ground.map_to_local(cell)))
 		# Stop this click from also choosing the new tower
 		get_viewport().set_input_as_handled()
 
