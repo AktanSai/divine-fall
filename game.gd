@@ -78,11 +78,13 @@ var towers_placed: int = 0
 # Called when the hero stops at the end of his path
 func _on_hero_arrived() -> void:
 	if not has_build_order:
-			return
+		return
 	place_tower(build_cell)
 	has_build_order = false
+
 # Puts a random god tower on the cell, removes a rock under it and counts it
 func place_tower(cell: Vector2i) -> void:
+	astar.set_point_solid(cell, true)
 	var cell_position = $Ground.to_global($Ground.map_to_local(cell))
 	var new_tower = GOD_SCENES.pick_random().instantiate()
 	new_tower.clicked.connect(choose_tower)
@@ -241,9 +243,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if not can_build(cell):
 			return
+		# Try the cell as a wall, remember the answer, then take the wall back
 		astar.set_point_solid(cell, true)
-		if not is_path_open():
-			astar.set_point_solid(cell, false)
+		var path_stays_open = is_path_open()
+		astar.set_point_solid(cell, false)
+		if not path_stays_open:
 			return
 		build_cell = cell
 		has_build_order = true
@@ -283,9 +287,11 @@ func _process(delta: float) -> void:
 	var view_size = screen_size / $Camera.zoom
 	var map_end = MAP_RECT.end + Vector2(0, 56 / $Camera.zoom.y)
 	$Camera.position = $Camera.position.clamp(MAP_RECT.position, map_end - view_size)
+	# Holding the right button walks the hero to the mouse and cancels a build order
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		hero.path.clear()
 		hero.path.append(get_global_mouse_position())
+		has_build_order = false
 
 # Sets up the navigator and the HUD when the game starts
 func _ready() -> void:
