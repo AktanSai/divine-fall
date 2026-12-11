@@ -71,6 +71,10 @@ var towers_placed: int = 0
 # Hero node found once
 @onready var hero: Node2D = $Hero
 
+# Called when the hero stops at the end of his path
+func _on_hero_arrived() -> void:
+	print("arrived")
+
 # Puts a random god tower on the cell, removes a rock under it and counts it
 func place_tower(cell: Vector2i) -> void:
 	var cell_position = $Ground.to_global($Ground.map_to_local(cell))
@@ -285,6 +289,7 @@ func _ready() -> void:
 	update_wave_label()
 	show_hint("Place your towers")
 	draw_checker()
+	hero.arrived.connect(_on_hero_arrived)
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false

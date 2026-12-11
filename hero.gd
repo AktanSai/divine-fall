@@ -3,6 +3,9 @@ extends Node2D
 # How fast the hero walks, in pixels per second
 @export var move_speed: int = 60
 
+# Sent once when the hero reaches the last point of his path
+signal arrived
+
 # The hero's picture: plays idle, run and build animations
 @onready var sprite = $AnimatedSprite2D
 # World points the hero still has to walk through, the next one first
@@ -13,6 +16,8 @@ var path: Array[Vector2] = []
 func _process(delta: float) -> void:
 	if not path.is_empty() and position == path[0]:
 		path.pop_front()
+		if path.is_empty():
+			arrived.emit()
 	if path.is_empty():
 		sprite.play("idle")
 		return
