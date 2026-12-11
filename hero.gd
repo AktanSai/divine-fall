@@ -2,6 +2,8 @@ extends Node2D
 
 # How fast the hero walks, in pixels per second
 @export var move_speed: int = 60
+# How close to a point counts as reached, in pixels (the mouse point shifts a tiny bit)
+@export var arrive_distance: float = 1.0
 
 # Sent once when the hero reaches the last point of his path
 signal arrived
@@ -24,12 +26,13 @@ func work() -> void:
 func _process(delta: float) -> void:
 	if is_working:
 		return
-	if not path.is_empty() and position == path[0]:
+	if not path.is_empty() and position.distance_to(path[0]) < arrive_distance:
 		path.pop_front()
 		if path.is_empty():
 			arrived.emit()
 			# The signal may have given the hero work, so don't play idle over it
-			return
+			if is_working:
+				return
 	if path.is_empty():
 		sprite.play("idle")
 		return

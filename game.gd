@@ -75,6 +75,10 @@ var towers_placed: int = 0
 # Hero node found once
 @onready var hero: Node2D = $Hero
 
+# Returns the center of the cell in world pixels
+func cell_to_world(cell: Vector2i) -> Vector2:
+	return $Ground.to_global($Ground.map_to_local(cell))
+
 # Called when the hero ends his work animation: finishes the build order
 func _on_hero_work_finished() -> void:
 	if not has_build_order:
@@ -91,7 +95,7 @@ func _on_hero_arrived() -> void:
 # Puts a random god tower on the cell, removes a rock under it and counts it
 func place_tower(cell: Vector2i) -> void:
 	astar.set_point_solid(cell, true)
-	var cell_position = $Ground.to_global($Ground.map_to_local(cell))
+	var cell_position = cell_to_world(cell)
 	var new_tower = GOD_SCENES.pick_random().instantiate()
 	new_tower.clicked.connect(choose_tower)
 	new_tower.position = cell_position
@@ -125,7 +129,7 @@ func is_path_open() -> bool:
 func build_enemy_path() -> void:
 	$EnemyPath.curve.clear_points()
 	for cell in get_full_path():
-		$EnemyPath.curve.add_point($Ground.to_global($Ground.map_to_local(cell)))
+		$EnemyPath.curve.add_point(cell_to_world(cell))
 
 # Returns the whole enemy route through all checkpoints, cell by cell
 func get_full_path() -> Array[Vector2i]:
@@ -150,7 +154,7 @@ func can_build(cell: Vector2i) -> bool:
 		return false
 	if cell in CHECKPOINTS:
 		return false
-	if $Ground.to_global($Ground.map_to_local(cell)) in busy_cells:
+	if cell_to_world(cell) in busy_cells:
 		return false
 	var tile = $Grass.get_cell_tile_data(cell)
 	if tile == null or not tile.get_custom_data("buildable"):
@@ -163,7 +167,7 @@ func get_mouse_cell() -> Vector2i:
 
 # Returns the center of the cell under the mouse
 func get_mouse_cell_position() -> Vector2:
-	return $Ground.to_global($Ground.map_to_local(get_mouse_cell()))
+	return cell_to_world(get_mouse_cell())
 
 # Shows the end screen with a message and stops the game
 func end_game(message: String) -> void:
@@ -258,7 +262,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		build_cell = cell
 		has_build_order = true
 		hero.path.clear()
-		hero.path.append($Ground.to_global($Ground.map_to_local(cell)))
+		hero.path.append(cell_to_world(cell))
 		# Stop this click from also choosing the new tower
 		get_viewport().set_input_as_handled()
 
