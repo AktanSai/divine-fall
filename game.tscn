@@ -801,6 +801,7 @@ border_color = Color(0, 0, 0, 1)
 [node name="Game" type="Node2D" unique_id=1721000757]
 y_sort_enabled = true
 script = ExtResource("1_fc0e3")
+camera_speed = 400
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1064968651]
 position = Vector2(-16, -16)
