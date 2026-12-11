@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://8gceyo36vo8l"]
 
 [ext_resource type="Texture2D" uid="uid://cs570fj780e6n" path="res://sprites/heroes/knight/build/build-sheet.png" id="1_u1ipw"]
+[ext_resource type="Script" uid="uid://bnrmyoj7fysiy" path="res://hero.gd" id="1_xpv8o"]
 [ext_resource type="Texture2D" uid="uid://dwj3e24u4ijhp" path="res://sprites/heroes/knight/idle/Idle-Sheet.png" id="2_xpv8o"]
 [ext_resource type="Texture2D" uid="uid://craj5ksy64riq" path="res://sprites/heroes/knight/run/Run-Sheet.png" id="3_iyggp"]
 
@@ -149,6 +150,7 @@ animations = [{
 }]
 
 [node name="Hero" type="Node2D" unique_id=992267398]
+script = ExtResource("1_xpv8o")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=174981857]
 sprite_frames = SubResource("SpriteFrames_iscwj")
