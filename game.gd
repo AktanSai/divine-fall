@@ -75,12 +75,18 @@ var towers_placed: int = 0
 # Hero node found once
 @onready var hero: Node2D = $Hero
 
-# Called when the hero stops at the end of his path
-func _on_hero_arrived() -> void:
+# Called when the hero ends his work animation: finishes the build order
+func _on_hero_work_finished() -> void:
 	if not has_build_order:
 		return
 	place_tower(build_cell)
 	has_build_order = false
+
+# Called when the hero stops at the end of his path
+func _on_hero_arrived() -> void:
+	if not has_build_order:
+		return
+	hero.work()
 
 # Puts a random god tower on the cell, removes a rock under it and counts it
 func place_tower(cell: Vector2i) -> void:
@@ -305,6 +311,7 @@ func _ready() -> void:
 	show_hint("Place your towers")
 	draw_checker()
 	hero.arrived.connect(_on_hero_arrived)
+	hero.work_finished.connect(_on_hero_work_finished)
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false

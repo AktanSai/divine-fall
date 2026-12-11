@@ -104,7 +104,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xffbj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"build",
 "speed": 8.0
 }, {
@@ -150,6 +150,7 @@ animations = [{
 }]
 
 [node name="Hero" type="Node2D" unique_id=992267398]
+z_index = 1
 script = ExtResource("1_xpv8o")
 move_speed = 80
 
@@ -157,5 +158,6 @@ move_speed = 80
 sprite_frames = SubResource("SpriteFrames_iscwj")
 animation = &"build"
 autoplay = "idle"
-frame_progress = 0.21087466
 offset = Vector2(0, -8)
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
