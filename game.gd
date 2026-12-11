@@ -68,6 +68,8 @@ var towers_placed: int = 0
 @onready var end_label: Label = %EndLabel
 # Tower label found once
 @onready var tower_label: Label = %TowerLabel
+# Hero node found once
+@onready var hero: Node2D = $Hero
 
 # Darkens every second cell so the player can see the grid
 func draw_checker() -> void:
@@ -265,6 +267,9 @@ func _process(delta: float) -> void:
 	var view_size = screen_size / $Camera.zoom
 	var map_end = MAP_RECT.end + Vector2(0, 56 / $Camera.zoom.y)
 	$Camera.position = $Camera.position.clamp(MAP_RECT.position, map_end - view_size)
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		hero.path.clear()
+		hero.path.append(get_global_mouse_position())
 
 # Sets up the navigator and the HUD when the game starts
 func _ready() -> void:

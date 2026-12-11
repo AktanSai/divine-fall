@@ -37,21 +37,21 @@ region = Rect2(384, 0, 64, 64)
 atlas = ExtResource("1_u1ipw")
 region = Rect2(448, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpv8o"]
+atlas = ExtResource("2_xpv8o")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyggp"]
+atlas = ExtResource("2_xpv8o")
+region = Rect2(64, 0, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_kh1b4"]
 atlas = ExtResource("2_xpv8o")
-region = Rect2(0, 0, 32, 32)
+region = Rect2(128, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wlq1f"]
 atlas = ExtResource("2_xpv8o")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7t4y0"]
-atlas = ExtResource("2_xpv8o")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_86rat"]
-atlas = ExtResource("2_xpv8o")
-region = Rect2(96, 0, 32, 32)
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kdsik"]
 atlas = ExtResource("3_iyggp")
@@ -110,16 +110,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_xpv8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iyggp")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_kh1b4")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wlq1f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7t4y0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_86rat")
 }],
 "loop": 1,
 "name": &"idle",
@@ -151,9 +151,11 @@ animations = [{
 
 [node name="Hero" type="Node2D" unique_id=992267398]
 script = ExtResource("1_xpv8o")
+move_speed = 80
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=174981857]
 sprite_frames = SubResource("SpriteFrames_iscwj")
-animation = &"idle"
+animation = &"build"
 autoplay = "idle"
-frame_progress = 0.66792876
+frame_progress = 0.71263343
+offset = Vector2(0, -16)
