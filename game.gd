@@ -77,8 +77,10 @@ var towers_placed: int = 0
 
 # Called when the hero stops at the end of his path
 func _on_hero_arrived() -> void:
-	print("arrived")
-
+	if not has_build_order:
+			return
+	place_tower(build_cell)
+	has_build_order = false
 # Puts a random god tower on the cell, removes a rock under it and counts it
 func place_tower(cell: Vector2i) -> void:
 	var cell_position = $Ground.to_global($Ground.map_to_local(cell))
