@@ -157,5 +157,5 @@ move_speed = 80
 sprite_frames = SubResource("SpriteFrames_iscwj")
 animation = &"build"
 autoplay = "idle"
-frame_progress = 0.71263343
-offset = Vector2(0, -16)
+frame_progress = 0.21087466
+offset = Vector2(0, -8)

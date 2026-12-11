@@ -71,6 +71,25 @@ var towers_placed: int = 0
 # Hero node found once
 @onready var hero: Node2D = $Hero
 
+# Puts a random god tower on the cell, removes a rock under it and counts it
+func place_tower(cell: Vector2i) -> void:
+	var cell_position = $Ground.to_global($Ground.map_to_local(cell))
+	var new_tower = GOD_SCENES.pick_random().instantiate()
+	new_tower.clicked.connect(choose_tower)
+	new_tower.position = cell_position
+	towers_placed += 1
+	update_tower_label()
+	for rock in get_tree().get_nodes_in_group("rocks"):
+		if rock.position == new_tower.position:
+			rock.queue_free()
+	if towers_placed == TOWERS_PER_ROUND:
+		is_build_time = false
+		is_choose_time = true
+		show_hint("Choose a tower to keep")
+	add_child(new_tower)
+	busy_cells.append(cell_position)
+	towers_current_round.append(new_tower)
+
 # Darkens every second cell so the player can see the grid
 func draw_checker() -> void:
 	for cell in $Ground.get_used_cells():
@@ -207,7 +226,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			camera_zoom -= 1
 		camera_zoom = clamp(camera_zoom, min_zoom, max_zoom)
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		var cell_position = get_mouse_cell_position()
 		var cell = get_mouse_cell()
 		if not is_build_time:
 			return
@@ -217,24 +235,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not is_path_open():
 			astar.set_point_solid(cell, false)
 			return
-		var new_tower = GOD_SCENES.pick_random().instantiate()
-		new_tower.clicked.connect(choose_tower)
-		new_tower.position = cell_position
-		towers_placed += 1
-		update_tower_label()
-		for rock in get_tree().get_nodes_in_group("rocks"):
-			if rock.position == new_tower.position:
-				rock.queue_free()
-		if towers_placed == TOWERS_PER_ROUND:
-			is_build_time = false
-			is_choose_time = true
-			show_hint("Choose a tower to keep")
-		add_child(new_tower)
-		busy_cells.append(cell_position)
-		towers_current_round.append(new_tower)
+		place_tower(cell)
 		# Stop this click from also choosing the new tower
 		get_viewport().set_input_as_handled()
-
 
 # Every frame: checks the wave end, updates the cell cursor and moves the camera
 func _process(delta: float) -> void:
