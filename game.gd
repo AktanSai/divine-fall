@@ -32,7 +32,9 @@ const ROCK_SCENE: PackedScene = preload("res://rock.tscn")
 @export var max_zoom: int = 3
 # How fast the camera slides to the new zoom
 @export var zoom_speed: float = 8.0
-
+# Width of the strip along the screen edges that scrolls the camera, in screen pixels
+@export var edge_scroll_margin: int = 8
+ 
 # Zoom the camera is sliding to, changed by the mouse wheel
 var camera_zoom: int = 1
 # Finds the shortest path between cells
@@ -241,18 +243,29 @@ func _process(delta: float) -> void:
 		cell_cursor.frame = 0
 	else:
 		cell_cursor.frame = 1
+	# Move the camera with the arrows or with the mouse at a screen edge
 	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var mouse_screen = get_viewport().get_mouse_position()
+	var screen_size = get_viewport_rect().size
+	if mouse_screen.x < edge_scroll_margin:
+		direction.x = -1
+	if mouse_screen.y < edge_scroll_margin:
+		direction.y = -1
+	if mouse_screen.x > screen_size.x - edge_scroll_margin:
+		direction.x = 1
+	if mouse_screen.y > screen_size.y - edge_scroll_margin:
+		direction.y = 1
 	$Camera.position += direction * camera_speed * delta
 	# Zoom toward the cursor: keep the same map point under the mouse
-	var mouse_screen = get_viewport().get_mouse_position()
 	var mouse_world = $Camera.position + mouse_screen / $Camera.zoom
 	var target = Vector2(camera_zoom, camera_zoom)
 	$Camera.zoom = $Camera.zoom.lerp(target, zoom_speed * delta)
 	$Camera.position = mouse_world - mouse_screen / $Camera.zoom
 	# Keep the camera inside the map, with the bottom row above the panel
-	var view_size = get_viewport_rect().size / $Camera.zoom
+	var view_size = screen_size / $Camera.zoom
 	var map_end = MAP_RECT.end + Vector2(0, 56 / $Camera.zoom.y)
 	$Camera.position = $Camera.position.clamp(MAP_RECT.position, map_end - view_size)
+
 # Sets up the navigator and the HUD when the game starts
 func _ready() -> void:
 	$Camera.position = MAP_RECT.get_center() - get_viewport_rect().size / $Camera.zoom / 2
