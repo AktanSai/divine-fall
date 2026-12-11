@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://b6wbaltlnge24" path="res://pause_screen.gd" id="12_80cx4"]
 [ext_resource type="LabelSettings" uid="uid://753j3dahy43u" path="res://ui/hud_label.tres" id="12_215e1"]
 [ext_resource type="LabelSettings" uid="uid://vtu05b7hw76e" path="res://ui/hint_label.tres" id="13_7sc4i"]
+[ext_resource type="PackedScene" uid="uid://8gceyo36vo8l" path="res://hero.tscn" id="17_e8heu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
 texture = ExtResource("3_vef74")
@@ -1059,6 +1060,9 @@ mouse_filter = 2
 offset_right = 640.0
 offset_bottom = 640.0
 mouse_filter = 2
+
+[node name="Hero" parent="." unique_id=992267398 instance=ExtResource("17_e8heu")]
+position = Vector2(320, 288)
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="UI/EndScreen/EndContent/RestartButton" to="." method="_on_restart_button_pressed"]
