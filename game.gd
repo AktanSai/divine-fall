@@ -79,6 +79,26 @@ var towers_placed: int = 0
 # Yellow frame around the Build button, shown while build mode is on
 @onready var select_frame = %SelectFrame
 
+# Removes the rock from the cell and lets enemies walk through it again
+func break_rock(cell: Vector2i) -> void:
+	var rock = get_rock_at(cell)
+	if rock != null:
+		rock.queue_free()
+	astar.set_point_solid(cell, false)
+
+# Sends the hero to break the rock on the cell, while building or choosing a tower
+func order_destroy(cell: Vector2i) -> void:
+	if hero.is_working:
+		return
+	if not (is_build_time or is_choose_time):
+		return
+	if get_rock_at(cell) == null:
+		return
+	order_cell = cell
+	order = "destroy"
+	hero.path.clear()
+	hero.path.append(cell_to_world(cell))
+
 # Returns the rock standing on the cell, or null if the cell has no rock
 func get_rock_at(cell: Vector2i) -> Node2D:
 	for rock in get_tree().get_nodes_in_group("rocks"):
@@ -121,6 +141,8 @@ func _on_hero_work_finished() -> void:
 		return
 	if order == "build":
 		place_tower(order_cell)
+	if order == "destroy":
+		break_rock(order_cell)
 	order = ""
 
 # Called when the hero stops at the end of his path
@@ -282,6 +304,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("build"):
 		order_build(get_mouse_cell())
 		start_build_mode()
+	# The destroy key sends the hero to break the rock under the mouse
+	if event.is_action_pressed("destroy"):
+		order_destroy(get_mouse_cell())
 	# Mouse wheel changes the camera zoom
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
