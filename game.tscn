@@ -982,6 +982,68 @@ patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
 
+[node name="SkillContainer" type="GridContainer" parent="UI/BottomPanel/RightWing" unique_id=344881683]
+layout_mode = 1
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 105.0
+offset_bottom = 70.0
+columns = 3
+
+[node name="SlotQ" type="NinePatchRect" parent="UI/BottomPanel/RightWing/SkillContainer" unique_id=1361116922]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("14_boyg6")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="SlotW" type="NinePatchRect" parent="UI/BottomPanel/RightWing/SkillContainer" unique_id=498424905]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("14_boyg6")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="SlotE" type="NinePatchRect" parent="UI/BottomPanel/RightWing/SkillContainer" unique_id=1781150937]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("14_boyg6")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="SlotA" type="NinePatchRect" parent="UI/BottomPanel/RightWing/SkillContainer" unique_id=1735548933]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("14_boyg6")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="SlotS" type="NinePatchRect" parent="UI/BottomPanel/RightWing/SkillContainer" unique_id=1159466146]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("14_boyg6")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="SlotD" type="NinePatchRect" parent="UI/BottomPanel/RightWing/SkillContainer" unique_id=105685674]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("14_boyg6")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
 [node name="InfoWell" type="NinePatchRect" parent="UI/BottomPanel" unique_id=1252560996]
 layout_mode = 1
 offset_left = 82.0
