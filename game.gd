@@ -34,7 +34,9 @@ const ROCK_SCENE: PackedScene = preload("res://rock.tscn")
 @export var zoom_speed: float = 8.0
 # Width of the strip along the screen edges that scrolls the camera, in screen pixels
 @export var edge_scroll_margin: int = 8
- 
+
+# True after the Build button: the next left click on the ground orders a tower
+var is_build_mode: bool = false
 # Zoom the camera is sliding to, changed by the mouse wheel
 var camera_zoom: int = 1
 # Finds the shortest path between cells
@@ -75,6 +77,27 @@ var towers_placed: int = 0
 # Hero node found once
 @onready var hero: Node2D = $Hero
 
+# Sends the hero to build on the cell if building there is allowed and keeps the path open
+func order_build(cell: Vector2i) -> void:
+	if not is_build_time:
+		return
+	if not can_build(cell):
+		return
+	# Try the cell as a wall, remember the answer, then take the wall back
+	astar.set_point_solid(cell, true)
+	var path_stays_open = is_path_open()
+	astar.set_point_solid(cell, false)
+	if not path_stays_open:
+		return
+	build_cell = cell
+	has_build_order = true
+	hero.path.clear()
+	hero.path.append(cell_to_world(cell))
+
+# Turns on build mode: the cell cursor shows and left clicks order towers
+func start_build_mode() -> void:
+	is_build_mode = true
+
 # Returns the center of the cell in world pixels
 func cell_to_world(cell: Vector2i) -> Vector2:
 	return $Ground.to_global($Ground.map_to_local(cell))
@@ -106,6 +129,7 @@ func place_tower(cell: Vector2i) -> void:
 			rock.queue_free()
 	if towers_placed == TOWERS_PER_ROUND:
 		is_build_time = false
+		is_build_mode = false
 		is_choose_time = true
 		show_hint("Choose a tower to keep")
 	add_child(new_tower)
@@ -238,8 +262,11 @@ func _on_spawn_timer_timeout() -> void:
 	if enemies_spawned >= enemies_per_wave:
 		$SpawnTimer.stop()
 
-# Places a tower on the clicked cell
+# Handles the build key, the camera zoom and build clicks
 func _unhandled_input(event: InputEvent) -> void:
+	# The build key orders a tower right under the mouse, no build mode needed
+	if event.is_action_pressed("build"):
+		order_build(get_mouse_cell())
 	# Mouse wheel changes the camera zoom
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
@@ -248,21 +275,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			camera_zoom -= 1
 		camera_zoom = clamp(camera_zoom, min_zoom, max_zoom)
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		var cell = get_mouse_cell()
-		if not is_build_time:
+		if not is_build_mode:
 			return
-		if not can_build(cell):
-			return
-		# Try the cell as a wall, remember the answer, then take the wall back
-		astar.set_point_solid(cell, true)
-		var path_stays_open = is_path_open()
-		astar.set_point_solid(cell, false)
-		if not path_stays_open:
-			return
-		build_cell = cell
-		has_build_order = true
-		hero.path.clear()
-		hero.path.append(cell_to_world(cell))
+		order_build(get_mouse_cell())
 		# Stop this click from also choosing the new tower
 		get_viewport().set_input_as_handled()
 
@@ -270,7 +285,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	check_wave_end()
 	cell_cursor.position = get_mouse_cell_position()
-	cell_cursor.visible = is_build_time
+	cell_cursor.visible = is_build_time and is_build_mode
 	if can_build(get_mouse_cell()):
 		cell_cursor.frame = 0
 	else:
@@ -325,3 +340,7 @@ func _on_restart_button_pressed() -> void:
 func _on_main_menu_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://main_menu.tscn")
+
+# Called when the Build button in the panel is pressed
+func _on_build_button_pressed() -> void:
+	start_build_mode()
