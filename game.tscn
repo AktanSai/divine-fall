@@ -889,7 +889,6 @@ offset_right = -4.0
 offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 1
 
 [node name="HealthBox" type="HBoxContainer" parent="UI/TopPlate/TopBar" unique_id=1560793626]
 layout_mode = 2
@@ -1023,6 +1022,9 @@ offset_right = -2.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
+tooltip_text = "Build (Q)
+The hero walks to the cell and builds a random god tower.
+5 towers per round."
 texture_normal = ExtResource("15_xa8c5")
 texture_pressed = ExtResource("16_5b14r")
 texture_hover = ExtResource("17_bnpwn")
@@ -1110,6 +1112,8 @@ offset_right = -2.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
+tooltip_text = "Destroy (D)
+Point at a rock and press D: the hero breaks it."
 texture_normal = ExtResource("19_xfvwf")
 texture_pressed = ExtResource("20_dhpj7")
 texture_hover = ExtResource("21_7knny")
