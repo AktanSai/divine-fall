@@ -79,6 +79,13 @@ var towers_placed: int = 0
 # Yellow frame around the Build button, shown while build mode is on
 @onready var select_frame = %SelectFrame
 
+# Returns the rock standing on the cell, or null if the cell has no rock
+func get_rock_at(cell: Vector2i) -> Node2D:
+	for rock in get_tree().get_nodes_in_group("rocks"):
+		if rock.position == cell_to_world(cell):
+			return rock
+	return null
+
 # Sends the hero to build on the cell if building there is allowed and keeps the path open
 func order_build(cell: Vector2i) -> void:
 	if hero.is_working:
@@ -130,9 +137,9 @@ func place_tower(cell: Vector2i) -> void:
 	new_tower.position = cell_position
 	towers_placed += 1
 	update_tower_label()
-	for rock in get_tree().get_nodes_in_group("rocks"):
-		if rock.position == new_tower.position:
-			rock.queue_free()
+	var rock = get_rock_at(cell)
+	if rock != null:
+		rock.queue_free()
 	if towers_placed == TOWERS_PER_ROUND:
 		is_build_time = false
 		is_build_mode = false
