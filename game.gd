@@ -81,6 +81,8 @@ var towers_placed: int = 0
 
 # Sends the hero to build on the cell if building there is allowed and keeps the path open
 func order_build(cell: Vector2i) -> void:
+	if hero.is_working:
+		return
 	if not is_build_time:
 		return
 	if not can_build(cell):
@@ -96,8 +98,10 @@ func order_build(cell: Vector2i) -> void:
 	hero.path.clear()
 	hero.path.append(cell_to_world(cell))
 
-# Turns on build mode: the cell cursor shows and left clicks order towers
+# Turns on build mode during the build phase: the cell cursor shows and left clicks order towers
 func start_build_mode() -> void:
+	if not is_build_time:
+		return
 	is_build_mode = true
 
 # Returns the center of the cell in world pixels
@@ -266,9 +270,10 @@ func _on_spawn_timer_timeout() -> void:
 
 # Handles the build key, the camera zoom and build clicks
 func _unhandled_input(event: InputEvent) -> void:
-	# The build key orders a tower right under the mouse, no build mode needed
+	# The build key orders a tower right under the mouse and turns on build mode for the next clicks
 	if event.is_action_pressed("build"):
 		order_build(get_mouse_cell())
+		start_build_mode()
 	# Mouse wheel changes the camera zoom
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
@@ -316,7 +321,7 @@ func _process(delta: float) -> void:
 	var map_end = MAP_RECT.end + Vector2(0, 56 / $Camera.zoom.y)
 	$Camera.position = $Camera.position.clamp(MAP_RECT.position, map_end - view_size)
 	# Holding the right button walks the hero to the mouse and cancels a build order
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and not hero.is_working:
 		hero.path.clear()
 		hero.path.append(get_global_mouse_position())
 		has_build_order = false
