@@ -53,10 +53,10 @@ var towers_current_round: Array = []
 var current_wave: int = 1
 # True while the player is placing towers
 var is_build_time: bool = true
-# True while the hero is on his way to build a tower
-var has_build_order: bool = false
-# Cell the hero is going to build on
-var build_cell: Vector2i
+# What the hero was told to do: "" for nothing, "build" a tower or "destroy" a rock
+var order: String = ""
+# Cell the hero is going to work on
+var order_cell: Vector2i
 # True while the player is choosing a tower
 var is_choose_time: bool = false
 # How many tower were placed this round
@@ -100,8 +100,8 @@ func order_build(cell: Vector2i) -> void:
 	astar.set_point_solid(cell, false)
 	if not path_stays_open:
 		return
-	build_cell = cell
-	has_build_order = true
+	order_cell = cell
+	order = "build"
 	hero.path.clear()
 	hero.path.append(cell_to_world(cell))
 
@@ -115,16 +115,17 @@ func start_build_mode() -> void:
 func cell_to_world(cell: Vector2i) -> Vector2:
 	return $Ground.to_global($Ground.map_to_local(cell))
 
-# Called when the hero ends his work animation: finishes the build order
+# Called when the hero ends his work animation: carries out the order and clears it
 func _on_hero_work_finished() -> void:
-	if not has_build_order:
+	if order == "":
 		return
-	place_tower(build_cell)
-	has_build_order = false
+	if order == "build":
+		place_tower(order_cell)
+	order = ""
 
 # Called when the hero stops at the end of his path
 func _on_hero_arrived() -> void:
-	if not has_build_order:
+	if order == "":
 		return
 	hero.work()
 
@@ -327,11 +328,11 @@ func _process(delta: float) -> void:
 	var view_size = screen_size / $Camera.zoom
 	var map_end = MAP_RECT.end + Vector2(0, 56 / $Camera.zoom.y)
 	$Camera.position = $Camera.position.clamp(MAP_RECT.position, map_end - view_size)
-	# Holding the right button walks the hero to the mouse and cancels a build order
+	# Holding the right button walks the hero to the mouse and cancels his order
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and not hero.is_working:
 		hero.path.clear()
 		hero.path.append(get_global_mouse_position())
-		has_build_order = false
+		order = ""
 
 # Sets up the navigator and the HUD when the game starts
 func _ready() -> void:
