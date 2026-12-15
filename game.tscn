@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://b6wbaltlnge24" path="res://pause_screen.gd" id="12_80cx4"]
 [ext_resource type="LabelSettings" uid="uid://753j3dahy43u" path="res://ui/hud_label.tres" id="12_215e1"]
 [ext_resource type="LabelSettings" uid="uid://vtu05b7hw76e" path="res://ui/hint_label.tres" id="13_7sc4i"]
+[ext_resource type="Texture2D" uid="uid://p8bn82aabvcu" path="res://sprites/ui/panel/panel_well.png" id="14_boyg6"]
 [ext_resource type="Texture2D" uid="uid://dris3yye56ups" path="res://sprites/ui/panel/panel_plate.png" id="15_rvswv"]
 [ext_resource type="PackedScene" uid="uid://8gceyo36vo8l" path="res://hero.tscn" id="17_e8heu"]
 
@@ -790,16 +791,6 @@ region = Rect2(16, 0, 16, 16)
 atlas = ExtResource("11_iotsf")
 region = Rect2(32, 0, 16, 16)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvd0g"]
-content_margin_left = 6.0
-content_margin_right = 6.0
-bg_color = Color(0.15686275, 0.08627451, 0.07450981, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 0, 0, 1)
-
 [node name="Game" type="Node2D" unique_id=1721000757]
 y_sort_enabled = true
 script = ExtResource("1_fc0e3")
@@ -943,31 +934,6 @@ patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
 
-[node name="BottomBar" type="HBoxContainer" parent="UI/BottomPanel" unique_id=1283214433]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = -8.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 24
-
-[node name="HintPanel" type="PanelContainer" parent="UI/BottomPanel/BottomBar" unique_id=1417170118]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_xvd0g")
-
-[node name="HintLabel" type="Label" parent="UI/BottomPanel/BottomBar/HintPanel" unique_id=1372815415]
-unique_name_in_owner = true
-layout_mode = 2
-label_settings = ExtResource("13_7sc4i")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="LeftWing" type="NinePatchRect" parent="UI/BottomPanel" unique_id=100114373]
 layout_mode = 0
 offset_top = -24.0
@@ -978,6 +944,31 @@ patch_margin_left = 4
 patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
+
+[node name="PortraitWell" type="NinePatchRect" parent="UI/BottomPanel/LeftWing" unique_id=310151154]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 68.0
+offset_bottom = 63.0
+texture = ExtResource("14_boyg6")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="Portrait" type="TextureRect" parent="UI/BottomPanel/LeftWing/PortraitWell" unique_id=939578926]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="RightWing" type="NinePatchRect" parent="UI/BottomPanel" unique_id=1009362884]
 layout_mode = 0
@@ -990,6 +981,34 @@ patch_margin_left = 4
 patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
+
+[node name="InfoWell" type="NinePatchRect" parent="UI/BottomPanel" unique_id=1252560996]
+layout_mode = 1
+offset_left = 82.0
+offset_top = 5.0
+offset_right = 522.0
+offset_bottom = 41.0
+texture = ExtResource("14_boyg6")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="HintLabel" type="Label" parent="UI/BottomPanel/InfoWell" unique_id=1372815415]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = ExtResource("13_7sc4i")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="EndScreen" type="NinePatchRect" parent="UI" unique_id=1050904443]
 unique_name_in_owner = true
