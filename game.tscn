@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://b6wbaltlnge24" path="res://pause_screen.gd" id="12_80cx4"]
 [ext_resource type="LabelSettings" uid="uid://753j3dahy43u" path="res://ui/hud_label.tres" id="12_215e1"]
 [ext_resource type="LabelSettings" uid="uid://vtu05b7hw76e" path="res://ui/hint_label.tres" id="13_7sc4i"]
+[ext_resource type="Texture2D" uid="uid://dris3yye56ups" path="res://sprites/ui/panel/panel_plate.png" id="15_rvswv"]
 [ext_resource type="PackedScene" uid="uid://8gceyo36vo8l" path="res://hero.tscn" id="17_e8heu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
@@ -874,6 +875,75 @@ patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
 
+[node name="TopPlate" type="NinePatchRect" parent="UI/BottomPanel" unique_id=1580834209]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -300.0
+offset_right = 154.0
+offset_bottom = -278.0
+texture = ExtResource("15_rvswv")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="TopBar" type="HBoxContainer" parent="UI/BottomPanel/TopPlate" unique_id=992182070]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 1
+
+[node name="HealthBox" type="HBoxContainer" parent="UI/BottomPanel/TopPlate/TopBar" unique_id=1560793626]
+layout_mode = 2
+
+[node name="HealthIcon" type="TextureRect" parent="UI/BottomPanel/TopPlate/TopBar/HealthBox" unique_id=1840903159]
+layout_mode = 2
+texture = SubResource("AtlasTexture_s1fef")
+stretch_mode = 3
+
+[node name="HealthLabel" type="Label" parent="UI/BottomPanel/TopPlate/TopBar/HealthBox" unique_id=831956366]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100"
+label_settings = ExtResource("12_215e1")
+vertical_alignment = 1
+
+[node name="WaveBox" type="HBoxContainer" parent="UI/BottomPanel/TopPlate/TopBar" unique_id=1135207961]
+layout_mode = 2
+
+[node name="WaveIcon" type="TextureRect" parent="UI/BottomPanel/TopPlate/TopBar/WaveBox" unique_id=1094650393]
+layout_mode = 2
+texture = SubResource("AtlasTexture_khhxn")
+stretch_mode = 3
+
+[node name="WaveLabel" type="Label" parent="UI/BottomPanel/TopPlate/TopBar/WaveBox" unique_id=310987817]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = ExtResource("12_215e1")
+vertical_alignment = 1
+
+[node name="TowerBox" type="HBoxContainer" parent="UI/BottomPanel/TopPlate/TopBar" unique_id=1793845698]
+layout_mode = 2
+
+[node name="TowerIcon" type="TextureRect" parent="UI/BottomPanel/TopPlate/TopBar/TowerBox" unique_id=2036741283]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qsuaf")
+stretch_mode = 3
+
+[node name="TowerLabel" type="Label" parent="UI/BottomPanel/TopPlate/TopBar/TowerBox" unique_id=1513636764]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0/5"
+label_settings = ExtResource("12_215e1")
+vertical_alignment = 1
+
 [node name="BottomBar" type="HBoxContainer" parent="UI/BottomPanel" unique_id=1283214433]
 layout_mode = 1
 anchors_preset = -1
@@ -886,50 +956,6 @@ offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 24
-
-[node name="HealthBox" type="HBoxContainer" parent="UI/BottomPanel/BottomBar" unique_id=1560793626]
-layout_mode = 2
-
-[node name="HealthIcon" type="TextureRect" parent="UI/BottomPanel/BottomBar/HealthBox" unique_id=1840903159]
-layout_mode = 2
-texture = SubResource("AtlasTexture_s1fef")
-stretch_mode = 3
-
-[node name="HealthLabel" type="Label" parent="UI/BottomPanel/BottomBar/HealthBox" unique_id=831956366]
-unique_name_in_owner = true
-layout_mode = 2
-text = "100"
-label_settings = ExtResource("12_215e1")
-vertical_alignment = 1
-
-[node name="WaveBox" type="HBoxContainer" parent="UI/BottomPanel/BottomBar" unique_id=1135207961]
-layout_mode = 2
-
-[node name="WaveIcon" type="TextureRect" parent="UI/BottomPanel/BottomBar/WaveBox" unique_id=1094650393]
-layout_mode = 2
-texture = SubResource("AtlasTexture_khhxn")
-stretch_mode = 3
-
-[node name="WaveLabel" type="Label" parent="UI/BottomPanel/BottomBar/WaveBox" unique_id=310987817]
-unique_name_in_owner = true
-layout_mode = 2
-label_settings = ExtResource("12_215e1")
-vertical_alignment = 1
-
-[node name="TowerBox" type="HBoxContainer" parent="UI/BottomPanel/BottomBar" unique_id=1793845698]
-layout_mode = 2
-
-[node name="TowerIcon" type="TextureRect" parent="UI/BottomPanel/BottomBar/TowerBox" unique_id=2036741283]
-layout_mode = 2
-texture = SubResource("AtlasTexture_qsuaf")
-stretch_mode = 3
-
-[node name="TowerLabel" type="Label" parent="UI/BottomPanel/BottomBar/TowerBox" unique_id=1513636764]
-unique_name_in_owner = true
-layout_mode = 2
-text = "0/5"
-label_settings = ExtResource("12_215e1")
-vertical_alignment = 1
 
 [node name="HintPanel" type="PanelContainer" parent="UI/BottomPanel/BottomBar" unique_id=1417170118]
 layout_mode = 2
@@ -1058,8 +1084,10 @@ offset_bottom = 704.0
 mouse_filter = 2
 
 [node name="PlayBounds" type="ReferenceRect" parent="." unique_id=1289551675]
-offset_right = 640.0
-offset_bottom = 640.0
+offset_left = -160.0
+offset_top = -96.0
+offset_right = 480.0
+offset_bottom = 544.0
 mouse_filter = 2
 
 [node name="Hero" parent="." unique_id=992267398 instance=ExtResource("17_e8heu")]
