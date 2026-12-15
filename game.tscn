@@ -17,8 +17,18 @@
 [ext_resource type="LabelSettings" uid="uid://753j3dahy43u" path="res://ui/hud_label.tres" id="12_215e1"]
 [ext_resource type="LabelSettings" uid="uid://vtu05b7hw76e" path="res://ui/hint_label.tres" id="13_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://p8bn82aabvcu" path="res://sprites/ui/panel/panel_well.png" id="14_boyg6"]
+[ext_resource type="Texture2D" uid="uid://bl0m6pngc1sqo" path="res://sprites/ui/portraits/portrait_knight.png" id="15_5b14r"]
 [ext_resource type="Texture2D" uid="uid://dris3yye56ups" path="res://sprites/ui/panel/panel_plate.png" id="15_rvswv"]
+[ext_resource type="Texture2D" uid="uid://7ww5eb37oouo" path="res://sprites/ui/icons/icon_build_normal.png" id="15_xa8c5"]
+[ext_resource type="Texture2D" uid="uid://cv4mrat5yqn6g" path="res://sprites/ui/icons/icon_build_pressed.png" id="16_5b14r"]
+[ext_resource type="Texture2D" uid="uid://d0v0u5lx8d3ke" path="res://sprites/ui/icons/icon_build_hover.png" id="17_bnpwn"]
 [ext_resource type="PackedScene" uid="uid://8gceyo36vo8l" path="res://hero.tscn" id="17_e8heu"]
+[ext_resource type="Texture2D" uid="uid://dmgchbgtqqfpw" path="res://sprites/ui/icons/icon_build_disabled.png" id="18_36jdj"]
+[ext_resource type="Texture2D" uid="uid://dyfonxaonn7f1" path="res://sprites/ui/icons/icon_destroy_normal.png" id="19_xfvwf"]
+[ext_resource type="LabelSettings" uid="uid://bqcdy8exo8kpn" path="res://ui/hotkey_label.tres" id="20_bnpwn"]
+[ext_resource type="Texture2D" uid="uid://cgqja4f55kq2f" path="res://sprites/ui/icons/icon_destroy_pressed.png" id="20_dhpj7"]
+[ext_resource type="Texture2D" uid="uid://bp3a86372owic" path="res://sprites/ui/icons/icon_destroy_hover.png" id="21_7knny"]
+[ext_resource type="Texture2D" uid="uid://y8f80nwxcn4e" path="res://sprites/ui/icons/icon_destroy_disabled.png" id="22_082n1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
 texture = ExtResource("3_vef74")
@@ -969,6 +979,8 @@ offset_right = -2.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("15_5b14r")
+expand_mode = 1
 
 [node name="RightWing" type="NinePatchRect" parent="UI/BottomPanel" unique_id=1009362884]
 layout_mode = 0
@@ -998,6 +1010,38 @@ patch_margin_left = 2
 patch_margin_top = 2
 patch_margin_right = 2
 patch_margin_bottom = 2
+
+[node name="BuildButton" type="TextureButton" parent="UI/BottomPanel/RightWing/SkillContainer/SlotQ" unique_id=2078536808]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("15_xa8c5")
+texture_pressed = ExtResource("16_5b14r")
+texture_hover = ExtResource("17_bnpwn")
+texture_disabled = ExtResource("18_36jdj")
+
+[node name="HotkeyLabel" type="Label" parent="UI/BottomPanel/RightWing/SkillContainer/SlotQ/BuildButton" unique_id=621249701]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Q"
+label_settings = ExtResource("20_bnpwn")
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="SlotW" type="NinePatchRect" parent="UI/BottomPanel/RightWing/SkillContainer" unique_id=498424905]
 custom_minimum_size = Vector2(30, 30)
@@ -1043,6 +1087,38 @@ patch_margin_left = 2
 patch_margin_top = 2
 patch_margin_right = 2
 patch_margin_bottom = 2
+
+[node name="DestroyButton" type="TextureButton" parent="UI/BottomPanel/RightWing/SkillContainer/SlotD" unique_id=1808244529]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("19_xfvwf")
+texture_pressed = ExtResource("20_dhpj7")
+texture_hover = ExtResource("21_7knny")
+texture_disabled = ExtResource("22_082n1")
+
+[node name="HotkeyLabel" type="Label" parent="UI/BottomPanel/RightWing/SkillContainer/SlotD/DestroyButton" unique_id=932314447]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "D"
+label_settings = ExtResource("20_bnpwn")
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="InfoWell" type="NinePatchRect" parent="UI/BottomPanel" unique_id=1252560996]
 layout_mode = 1
