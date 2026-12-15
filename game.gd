@@ -76,6 +76,8 @@ var towers_placed: int = 0
 @onready var tower_label: Label = %TowerLabel
 # Hero node found once
 @onready var hero: Node2D = $Hero
+# Yellow frame around the Build button, shown while build mode is on
+@onready var select_frame = %SelectFrame
 
 # Sends the hero to build on the cell if building there is allowed and keeps the path open
 func order_build(cell: Vector2i) -> void:
@@ -286,6 +288,7 @@ func _process(delta: float) -> void:
 	check_wave_end()
 	cell_cursor.position = get_mouse_cell_position()
 	cell_cursor.visible = is_build_time and is_build_mode
+	select_frame.visible = is_build_time and is_build_mode
 	if can_build(get_mouse_cell()):
 		cell_cursor.frame = 0
 	else:

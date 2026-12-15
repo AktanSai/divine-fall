@@ -28,6 +28,7 @@
 [ext_resource type="LabelSettings" uid="uid://bqcdy8exo8kpn" path="res://ui/hotkey_label.tres" id="20_bnpwn"]
 [ext_resource type="Texture2D" uid="uid://cgqja4f55kq2f" path="res://sprites/ui/icons/icon_destroy_pressed.png" id="20_dhpj7"]
 [ext_resource type="Texture2D" uid="uid://bp3a86372owic" path="res://sprites/ui/icons/icon_destroy_hover.png" id="21_7knny"]
+[ext_resource type="Texture2D" uid="uid://d1obrtxgiwact" path="res://sprites/ui/panel/slot_select.png" id="21_36jdj"]
 [ext_resource type="Texture2D" uid="uid://y8f80nwxcn4e" path="res://sprites/ui/icons/icon_destroy_disabled.png" id="22_082n1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iotsf"]
@@ -1042,6 +1043,16 @@ text = "Q"
 label_settings = ExtResource("20_bnpwn")
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="SelectFrame" type="TextureRect" parent="UI/BottomPanel/RightWing/SkillContainer/SlotQ" unique_id=404729527]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 31.0
+offset_bottom = 31.0
+mouse_filter = 2
+texture = ExtResource("21_36jdj")
 
 [node name="SlotW" type="NinePatchRect" parent="UI/BottomPanel/RightWing/SkillContainer" unique_id=498424905]
 custom_minimum_size = Vector2(30, 30)
